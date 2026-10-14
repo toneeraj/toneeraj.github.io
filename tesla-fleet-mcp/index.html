@@ -111,8 +111,8 @@
   <p class="byline"><a href="https://github.com/toneeraj">Neeraj Singh</a>, a personal build</p>
 
   <h1>Ask Claude about my car. It cannot send the car a single command.</h1>
-  <p class="lede">A small MCP server over Tesla's official Fleet API. Claude Code can read battery, range, charging and lock status, and the design makes sure that is all it can do.</p>
-  <p class="status">Phase 1 live since 12 October 2026</p>
+  <p class="lede">A small MCP server over Tesla's official Fleet API, hosted so Claude Code, claude.ai and Meta's Muse agent can all ask about my car. Each can read battery, range, charging and lock status, and the design makes sure that is all any of them can do.</p>
+  <p class="status">Hosted and live with three clients since 14 October 2026</p>
   <p class="links">
     <a href="https://github.com/toneeraj/tesla-fleet-mcp">Source on GitHub</a>
     <a href="https://claude.ai/code/artifact/91137cdf-1812-4e6a-8c5c-69acbea7a126">Full design write-up</a>
@@ -143,7 +143,8 @@
 
   <section>
     <h2>How it is built</h2>
-    <p>Claude Code calls a thin MCP layer. Every rule lives one level down, in a plain Python core that can be tested without any AI involved, and only that core ever talks to Tesla.</p>
+    <img src="architecture.svg" alt="Architecture: Claude Code, claude.ai and Muse connect over HTTPS to one hosted server. An auth gate checks GitHub sign-in against an allowlist, a call guard names each client and writes the audit log, and only the core talks to Tesla. Deploys come from GitHub Actions using secrets held in 1Password." style="width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;margin:0 0 1.5rem;background:#fff">
+    <p>Every client meets the same gate: GitHub sign-in, then an allowlist with one name on it. Behind the gate, every rule lives in a plain Python core that can be tested without any AI involved, and only that core ever talks to Tesla.</p>
     <dl>
       <dt>One owner for the login</dt>
       <dd>Tesla's refresh tokens work once each. Only the core reads or writes them, behind a file lock, and it saves each new one before doing anything else. Two clients holding copies would log each other out.</dd>
@@ -153,8 +154,14 @@
       <dd>Four tools: list vehicles, vehicle status, Supercharger history and API spend. No endpoint mirror and no raw passthrough, which would quietly turn a read-only server into full control. A test fails if a command tool is ever added.</dd>
       <dt>Spend you can see</dt>
       <dd>Every request is counted in a local ledger, so "what has this cost me?" is a question Claude can answer.</dd>
-      <dt>Secrets never in a repository</dt>
-      <dd>Keys, credentials and tokens live in a private folder on my laptop. Location is returned only when a question asks for it.</dd>
+      <dt>A stranger is refused before seeing anything</dt>
+      <dd>GitHub sign-in alone would admit any GitHub user, so an allowlist refuses every other account at the connection handshake, before it can even list the tools.</dd>
+      <dt>Autonomous agents get a smaller budget</dt>
+      <dd>Each client is named by where its sign-in returns to. Claude Code and claude.ai get 5 wakes a day; Muse, which acts on its own and reads untrusted content like email, gets 2. Daily caps and an $8 monthly ceiling are checked before any request is sent, so a refused call costs nothing.</dd>
+      <dt>An audit log that never holds car data</dt>
+      <dd>One line per call, refusal and rejected sign-in. It records that location was read, never where the car was. It caught two of my own bugs during the build, both in how clients were named.</dd>
+      <dt>Secrets in one place</dt>
+      <dd>Deploy secrets live in a 1Password vault. GitHub holds a single read-only key to it. The Tesla client secret and private key never reach the server.</dd>
     </dl>
   </section>
 
@@ -162,13 +169,13 @@
     <h2>Where it goes next</h2>
     <ol>
       <li><strong>Read-only, one client.</strong> <span class="done">Done.</span> Claude Code on my laptop, verified against the real car.</li>
-      <li><strong>A few signed commands</strong>, such as lock and climate, each requiring confirmation, after pairing a virtual key with the car.</li>
-      <li><strong>A hosted server</strong> that owns the login and serves claude.ai on web and phone. Built only once I actually miss it.</li>
+      <li><strong>A few signed commands</strong>, such as lock and climate, each requiring confirmation, after pairing a virtual key with the car. Only if I find I actually want one.</li>
+      <li><strong>A hosted server</strong> that owns the login and serves every client. <span class="done">Done.</span> Claude Code, claude.ai on web and phone, and Muse, all through the same gate.</li>
     </ol>
   </section>
 
   <footer>
-    Built with Python, FastMCP and Claude Code. Source under the MIT license at <a href="https://github.com/toneeraj/tesla-fleet-mcp">github.com/toneeraj/tesla-fleet-mcp</a>.
+    Built with Python, FastMCP, Fly.io, 1Password and Claude Code. Source under the MIT license at <a href="https://github.com/toneeraj/tesla-fleet-mcp">github.com/toneeraj/tesla-fleet-mcp</a>.
   </footer>
 </main>
 </body>
