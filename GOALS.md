@@ -20,13 +20,6 @@ It is also my launch pad: when I learn a new tool or AI feature, I try it here f
 - Product and architecture: first essays and a reading list on the way.
 - Inner Excellence: short essays on staying grounded and paying attention.
 
-## Ideas, not started
+## Plans and ideas
 
-- A resume page, when I decide to show it.
-- MBA notes, if I start a part-time MBA: business learnings, written short.
-- Product and architecture essays and a reading list.
-- Essays on leading through others.
-
-## Open decisions
-
-- Whether to name employers and work products on the site (off for now; revisit with the resume).
+Kept in a private repo, not here. Design and product ideas go through Neeraj before anything is built.

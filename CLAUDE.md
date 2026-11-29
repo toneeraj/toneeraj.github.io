@@ -12,7 +12,7 @@ Neeraj's personal site, https://toneeraj.github.io/. Read GOALS.md first.
 ## Common asks
 
 - **New post in Build notes or Inner Excellence:** add one Markdown file to that section's repo (see its own CLAUDE.md), push on Neeraj's yes, then run this repo's "Publish site" workflow so the home page shows it now (otherwise it appears within a day).
-- **New section** (for example a resume or MBA notes): add one entry to `sections` in `site.config.mjs`. A `page` section needs one Markdown file in `content/`; a `posts` section needs a folder of `YYYY-MM-DD-slug.md` files, in this repo or another.
+- **New section** (for example a resume page): add one entry to `sections` in `site.config.mjs`. A `page` section needs one Markdown file in `content/`; a `posts` section needs a folder of `YYYY-MM-DD-slug.md` files, in this repo or another.
 - **Remove a section:** delete its entry. Nothing else changes.
 
 ## Rules
