@@ -19,6 +19,8 @@ export const site = {
   description:
     "Neeraj Singh: architecture and product leadership for marketplace platforms. Build notes, essays and practice.",
   github: "https://github.com/toneeraj",
+  // Bump with each visible change to the site, and add a line to CHANGELOG.md.
+  version: "2.1",
 };
 
 export const sections = [

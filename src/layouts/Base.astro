@@ -4,13 +4,19 @@
 import "../styles/global.css";
 import ThemeToggle from "../components/ThemeToggle.jsx";
 import Palette from "../components/Palette.jsx";
-import { loadSite } from "../lib/content.mjs";
+import { loadSite, fmtDate } from "../lib/content.mjs";
+import { execSync } from "node:child_process";
 
 const { title, description, current } = Astro.props;
 const { site, sections } = loadSite();
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const desc = description || site.description;
 const canonical = new URL(Astro.url.pathname, site.url).href;
+// Last updated: the later of the site's latest commit and its newest post.
+let commitDay = new Date().toISOString().slice(0, 10);
+try { commitDay = execSync("git log -1 --format=%cs", { encoding: "utf8" }).trim() || commitDay; } catch {}
+const newestPost = sections.flatMap((s) => s.posts || []).map((p) => String(p.date).slice(0, 10)).sort().pop() || "";
+const updated = newestPost > commitDay ? newestPost : commitDay;
 const initials = site.name.split(" ").map((w) => w[0]).join("");
 ---
 <!doctype html>
@@ -59,7 +65,7 @@ const initials = site.name.split(" ").map((w) => w[0]).join("");
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>© {new Date().getFullYear()} {site.name}</span>
+      <span>© {new Date().getFullYear()} {site.name} <span class="ver">· <a href={`${site.github}/toneeraj.github.io/blob/master/CHANGELOG.md`} rel="noopener">v{site.version}</a> · Updated <time datetime={updated}>{fmtDate(updated)}</time></span></span>
       <nav aria-label="Footer">
         {sections.map((s) => <a href={s.href}>{s.title}</a>)}
         <a href="/latest/">Latest</a>
