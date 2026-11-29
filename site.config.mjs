@@ -1,0 +1,54 @@
+// The whole site in one place.
+//
+// Each entry in `sections` is one part of the site: it gets a menu item, a card
+// on the home page and its own pages, all drawn by the same layout. Add an entry
+// to add a section, delete it to remove one. Order here is the order everywhere.
+//
+// Three kinds of section:
+//   posts  a list of Markdown files, from another GitHub repo or from this one
+//   page   one Markdown file in this repo (a resume, an about page)
+//   soon   a placeholder card with a note, no pages yet
+//
+// Example: a resume is one line here plus content/resume.md
+//   { id: "resume", title: "Resume", kind: "page", file: "content/resume.md",
+//     blurb: "Where I've worked and what I've led." },
+
+export const site = {
+  name: "Neeraj Singh",
+  url: "https://toneeraj.github.io",
+  description:
+    "Neeraj Singh: architecture and product leadership for marketplace platforms. Build notes, essays and practice.",
+  github: "https://github.com/toneeraj",
+};
+
+export const sections = [
+  {
+    id: "build-notes",
+    title: "Build notes",
+    kind: "posts",
+    blurb: "Learning by building: what I tried, how it's put together, what tripped me up.",
+    source: { repo: "toneeraj/engineering-notes", dir: "posts", assets: "assets" },
+    date: "date",
+    homeCount: 3,
+  },
+  {
+    id: "product-architecture",
+    title: "Product and architecture",
+    kind: "soon",
+    blurb:
+      "Essays on decisions where business, product and technology meet, and the books that shaped how I think.",
+    note: "First essays and a reading list on the way.",
+  },
+  {
+    id: "inner-excellence",
+    title: "Inner Excellence",
+    kind: "posts",
+    blurb:
+      "The human side of me. Short essays on staying grounded and paying attention, at work and in everyday life.",
+    source: { repo: "toneeraj/inner-excellence-articles", dir: "posts" },
+    date: "originally_sent",
+    // Filter chips on the section page; the order and glosses come from this file in the repo.
+    facet: { field: "pillar", label: "Pillars", orderFile: "pillars.md" },
+    homeCount: 3,
+  },
+];

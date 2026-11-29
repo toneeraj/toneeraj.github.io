@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+content/.sources/
+public/media/
+public/blog-code-snippets.html
+public/functional-samples.html

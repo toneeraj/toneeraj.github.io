@@ -1,0 +1,39 @@
+---
+// One page per section in site.config.mjs: a list of posts, a single page, or a "coming soon" note.
+import Base from "../../layouts/Base.astro";
+import PostExplorer from "../../components/PostExplorer.jsx";
+import { loadSite, fmtDate } from "../../lib/content.mjs";
+
+export function getStaticPaths() {
+  return loadSite().sections.map((s) => ({ params: { section: s.id }, props: { s } }));
+}
+const { s } = Astro.props;
+const list = (s.posts || []).map((p) => ({
+  href: p.href, title: p.title, standfirst: p.standfirst, facet: p.facet, dateLabel: fmtDate(p.date),
+  haystack: `${p.title} ${p.standfirst} ${p.facet}`.toLowerCase(),
+}));
+---
+<Base title={s.title} description={s.blurb} current={s.id}>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow crumbs"><a href="/">Home</a><span aria-hidden="true">/</span><span>{s.title}</span></p>
+      <h1>{s.title}</h1>
+      <p class="standfirst">{s.blurb}</p>
+      {s.posts && <div class="meta"><span>{s.posts.length} {s.posts.length === 1 ? "post" : "posts"}</span>{s.posts[0] && <span>Latest {fmtDate(s.posts[0].date)}</span>}</div>}
+    </div>
+  </section>
+  <div class="wrap">
+    {s.kind === "posts" && (
+      <PostExplorer client:visible posts={list} facets={s.facets} facetLabel={s.facet?.label || "Filter"} />
+    )}
+    {s.kind === "posts" && (
+      <noscript>
+        <ul class="post-list">{list.map((p) => <li><a href={p.href}><span class="d">{p.dateLabel}</span><span class="t">{p.title}</span></a></li>)}</ul>
+      </noscript>
+    )}
+    {s.kind === "page" && <div class="article"><div class="prose" set:html={s.page.html} /></div>}
+    {s.kind === "soon" && (
+      <div class="article"><div class="card" style="max-width:42rem"><p class="soon" style="border:0;padding:0;margin:0">{s.note}</p></div></div>
+    )}
+  </div>
+</Base>

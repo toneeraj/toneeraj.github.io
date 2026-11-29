@@ -1,0 +1,50 @@
+---
+// One page per post, in every "posts" section.
+import Base from "../../layouts/Base.astro";
+import { loadSite, fmtDate } from "../../lib/content.mjs";
+
+export function getStaticPaths() {
+  return loadSite().sections.flatMap((s) =>
+    (s.posts || []).map((p, i) => ({
+      params: { section: s.id, slug: p.slug },
+      props: { s, p, newer: s.posts[i - 1], older: s.posts[i + 1] },
+    }))
+  );
+}
+const { s, p, newer, older } = Astro.props;
+---
+<Base title={p.title} description={p.standfirst} current={s.id}>
+  <article>
+    <header class="page-head">
+      <div class="wrap">
+        <p class="eyebrow crumbs"><a href="/">Home</a><span aria-hidden="true">/</span><a href={s.href}>{s.title}</a></p>
+        <h1 set:html={p.titleHtml} />
+        {p.standfirst && <p class="standfirst" set:html={p.standfirstHtml} />}
+        <div class="meta">
+          <time datetime={p.date}>{fmtDate(p.date)}</time>
+          <span>{p.minutes} min read</span>
+          {p.facet && <a class="chip" href={`${s.href}?${(s.facet?.label || "filter").toLowerCase()}=${encodeURIComponent(p.facet)}`}>{p.facet}</a>}
+          {p.status && <span class="pill live">{p.status}</span>}
+        </div>
+        {p.links.length > 0 && (
+          <div class="link-row">
+            {p.links.map((l) => <a class="btn" href={l.url} rel="noopener" target="_blank">{l.label} <span aria-hidden="true">↗</span></a>)}
+          </div>
+        )}
+      </div>
+    </header>
+    <div class="wrap article">
+      <div class="prose" set:html={p.html} />
+      {p.footerHtml && <div class="endnote" set:html={p.footerHtml} />}
+      {p.sources.length > 0 && (
+        <div class="sources"><p class="eyebrow">Sources</p>{p.sources.map((x) => <p set:html={x} />)}</div>
+      )}
+      {(newer || older) && (
+        <nav class="pager" aria-label={`More in ${s.title}`}>
+          {older ? <a href={older.href}><span class="eyebrow">Earlier</span><span set:html={older.titleHtml} /></a> : <span />}
+          {newer && <a class="next" href={newer.href}><span class="eyebrow">Later</span><span set:html={newer.titleHtml} /></a>}
+        </nav>
+      )}
+    </div>
+  </article>
+</Base>
