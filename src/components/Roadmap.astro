@@ -1,0 +1,33 @@
+---
+const steps = [
+  { when: "Now", title: "AI in real work", text: "Building AI into everyday work, secure, lean and explained.", unlocks: "Proof that AI can be trusted in production" },
+  { when: "Next", title: "Business depth", text: "Formal study in business strategy and finance, alongside the work.", unlocks: "Leading platforms as businesses, not just systems" },
+  { when: "Later", title: "Platform leadership", text: "Leading the design of platforms many teams and partners run on.", unlocks: "Outcomes at the scale of the business" },
+];
+---
+<section class="wrap block rmap" aria-labelledby="rm">
+  <p class="eyebrow" id="rm">The road ahead</p>
+  <ol class="rm-steps">
+    {steps.map((s) => (
+      <li>
+        <p class="rm-when mono">{s.when}</p>
+        <h3>{s.title}</h3>
+        <p class="rm-text">{s.text}</p>
+        <p class="rm-unlocks"><span>Unlocks</span>{s.unlocks}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .rmap .eyebrow { margin-bottom: .9rem; }
+  .rm-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; counter-reset: rm; }
+  .rm-steps li { position: relative; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 1.1rem 1.2rem; }
+  .rm-steps li:not(:last-child)::after { content: "→"; position: absolute; right: -.62rem; top: 1.1rem; color: var(--accent); background: var(--bg); line-height: 1; }
+  .rm-when { margin: 0; color: var(--accent); font-size: var(--step--1); }
+  .rm-steps h3 { margin: .2rem 0 .4rem; font-size: var(--step-1); }
+  .rm-text { margin: 0 0 .8rem; color: var(--muted); font-size: .9375rem; }
+  .rm-unlocks { margin: 0; font-weight: 600; }
+  .rm-unlocks span { display: block; font: 500 .6875rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: .15rem; }
+  @media (max-width: 760px) { .rm-steps { grid-template-columns: 1fr; } .rm-steps li::after { display: none; } }
+</style>

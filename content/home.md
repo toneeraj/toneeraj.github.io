@@ -9,5 +9,3 @@ north_star: I aspire to be the trusted architecture and technology partner who c
 ---
 
 I design and build platforms that remove manual work, not just speed it up.
-
-More than twenty years in enterprise systems across merchandising, pricing and marketplace operations, many of them leading delivery teams. I still test new ideas hands-on before they scale.

@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import { loadSite, fmtDate } from "../lib/content.mjs";
+
+const { allPosts } = loadSite();
+const posts = [...allPosts].sort((a, b) => (a.date < b.date ? 1 : -1));
+---
+<Base current="latest" title="Latest">
+  <section class="wrap block" aria-labelledby="latest">
+    <div class="block-head">
+      <div>
+        <p class="eyebrow">Latest</p>
+        <h1 id="latest">Recently written</h1>
+      </div>
+    </div>
+    <ul class="post-list">
+      {posts.map((p) => (
+        <li>
+          <a href={p.href}>
+            <span class="d">{fmtDate(p.date)}</span>
+            <span class="t" set:html={p.titleHtml} />
+            <span class="f"><span class="chip">{p.sectionTitle}</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

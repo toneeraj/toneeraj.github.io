@@ -1,10 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
-import { loadSite, fmtDate } from "../lib/content.mjs";
+import { loadSite } from "../lib/content.mjs";
+import FxMap from "../components/FxMap.astro";
+import Roadmap from "../components/Roadmap.astro";
 
 const { site, sections, home, allPosts } = loadSite();
 const first = sections.find((s) => s.kind === "posts");
-const latest = [...allPosts].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 5);
 const glance = (home.at_a_glance || []).map((l) => l.split("|").map((x) => x.trim()));
 ---
 <Base current="home">
@@ -20,15 +21,7 @@ const glance = (home.at_a_glance || []).map((l) => l.split("|").map((x) => x.tri
     </div>
   </section>
 
-  {glance.length > 0 && (
-    <section class="wrap block" aria-label="At a glance">
-      <dl class="glance">
-        {glance.map(([big, small]) => (
-          <div><dt>{big}</dt><dd>{small}</dd></div>
-        ))}
-      </dl>
-    </section>
-  )}
+  <FxMap />
 
   {home.north_star && (
     <section class="wrap block" aria-labelledby="ns">
@@ -42,52 +35,5 @@ const glance = (home.at_a_glance || []).map((l) => l.split("|").map((x) => x.tri
     </section>
   )}
 
-  <section class="wrap block" aria-labelledby="explore">
-    <div class="block-head">
-      <div>
-        <p class="eyebrow">On this site</p>
-        <h2 id="explore">What you will find here</h2>
-      </div>
-    </div>
-    <div class="bento">
-      {sections.map((s) => (
-        <article class="card">
-          <div class="card-top">
-            <h3><a href={s.href}>{s.title}</a></h3>
-            {s.posts && <span class="count">{s.posts.length} {s.posts.length === 1 ? "post" : "posts"}</span>}
-          </div>
-          <p>{s.blurb}</p>
-          {s.kind === "posts" && (
-            <ul>
-              {s.posts.slice(0, s.homeCount || 3).map((p) => (
-                <li><a href={p.href} set:html={p.titleHtml} /><span class="mono">{fmtDate(p.date)}</span></li>
-              ))}
-            </ul>
-          )}
-          {s.kind === "soon" && <p class="soon">{s.note}</p>}
-          {s.kind === "page" && <a class="go" href={s.href}>Open <span aria-hidden="true">→</span></a>}
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="wrap block" aria-labelledby="latest">
-    <div class="block-head">
-      <div>
-        <p class="eyebrow">Latest</p>
-        <h2 id="latest">Recently written</h2>
-      </div>
-    </div>
-    <ul class="post-list">
-      {latest.map((p) => (
-        <li>
-          <a href={p.href}>
-            <span class="d">{fmtDate(p.date)}</span>
-            <span class="t" set:html={p.titleHtml} />
-            <span class="f"><span class="chip">{p.sectionTitle}</span></span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
+  <Roadmap />
 </Base>

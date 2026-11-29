@@ -1,0 +1,259 @@
+---
+// A layered view of the work. Each piece opens as a small process: what goes in, what comes out.
+const pieces = {
+  coffee: { problem: "A breakroom coffee program needed one place to run its equipment and customers.", title: "Breakroom coffee", sub: "For business customers", ins: ["Leased equipment", "Customer programs"], out: "One platform behind a breakroom coffee program" },
+  pricing: { problem: "Repricing ran on a vendor's tool the business couldn't shape.", title: "In-house repricing", sub: "Replaced a vendor smoothly", ins: ["Pricing rules", "Marketplace data", "Engineering"], out: "Repricing that runs without manual work, with no disruption at the switch" },
+  insurance: { problem: "A home insurer's billing ran on a licensed product nearing end of life.", title: "Home insurance billing", sub: "Modernized and delivered", ins: ["Billing, commissions, payables", "An open-source stack", "A distributed team"], out: "Billing moved to a modern platform and kept running smoothly for customers", note: "I was lead architect alongside the product architect, and led the team's delivery from onsite." },
+  lead: { parts: ["Clear decisions", "Written direction", "Business and tech, bridged"], problem: "Direction that lives only in meetings is hard for a team to build from.", title: "Leadership and communication", sub: "Clear decisions, written down", ins: ["Business intent", "Written decisions", "A team"], out: "Clear direction a team can build from" },
+  domain: { parts: ["Merchandising", "Pricing", "Marketplaces"], problem: "Solutions miss when the business isn't understood first.", title: "Domain understanding", sub: "Merchandising, pricing, marketplaces", ins: ["Merchandising", "Pricing", "Marketplaces"], out: "Problems understood before they're solved", href: "/product-architecture/", go: "Product and architecture" },
+  tech: { parts: ["Enterprise systems", "Platform design", "Hands-on prototypes"], problem: "New ideas break when they jump straight to scale.", title: "Technology", sub: "20+ years of enterprise systems", ins: ["Enterprise systems", "Hands-on testing"], out: "New ideas tried safely before they scale" },
+  ai: { parts: ["Personal assistant", "Coding", "Deep research", "Docs and decks", "Experiments"], problem: "AI used everywhere without judgment adds cost and risk.", title: "AI in work and life", sub: "Every layer", ins: ["New AI tools", "Real problems", "My judgment"], out: "AI where it helps, my call where it matters", split: [["Personal assistant", "Muse", "What it may act on"], ["Coding and code review", "Copilot, Claude Code", "What to build, what merges"], ["Deep research", "Gemini", "What's worth trusting"], ["PRDs and design docs", "Claude", "Which design wins"], ["Decks", "A Claude skill", "The story we tell"], ["Specs kept beside the code", "Claude Code", "What the spec says"], ["Experiments and hobby builds", "Claude", "What goes public"]], stack: [["Me", ["Set the goal", "Make the call"]], ["Agents", ["Muse", "Claude Code", "Copilot", "Gemini"]], ["Skills", ["Deck building", "PRDs and design docs", "Architecture review", "Essay writing", "Learning loop"]], ["Results", ["Reviewed code", "Docs and decks", "Essays", "Research notes"]]], examples: [["Ask my car questions, safely", "/build-notes/tesla-fleet-mcp/"], ["A secure home machine for AI builds", "/build-notes/claude-code-mac-mini/"]] },
+  trust: { parts: ["Secure", "Lean", "Explained"], problem: "People can't trust work they can't see inside, and AI makes that sharper.", title: "Built to be trusted", sub: "Every build", ins: ["Security", "Cost discipline", "Plain explanation"], out: "Work people can trust and check", detail: [["Secure", "Secrets in a vault, least access, read-only wherever it can be"], ["Lean", "Spend tracked and capped, prompts kept short, tokens counted"], ["Explained", "Every build has a write-up: how it works, why it's safe, what it costs"]], href: "/build-notes/", go: "Build notes" },
+  character: { parts: ["Integrity", "Inner Excellence"], problem: "It is easy to go through the day on autopilot, reacting instead of paying attention.", title: "Values", sub: "What everything rests on", ins: ["My interests", "What I'm reading", "An AI workflow"], out: "Inner Excellence essays", note: "An AI workflow turns what I care about and what I read into these essays. A build note on how it works is coming.", href: "/inner-excellence/", go: "Inner Excellence" },
+  grow: { parts: ["Reading", "Building", "Writing"], problem: "Skills go stale without practice.", title: "How I grow", sub: "Keeps every layer current", ins: ["Reading", "Building", "Writing"], out: "The ideas behind all of it", shelf: [["Architected Intelligence", "Jacob Miller, Jeremy Mumford"]] },
+};
+const phases = ["Theme", "Strategy", "Program", "Objective", "Tech built", "Outcome"];
+const builds = [
+  { name: "Car assistant", href: "/build-notes/tesla-fleet-mcp/", steps: [
+    "AI that works in the real world, safely",
+    "Let an assistant read the car, never control it",
+    "My personal AI tools",
+    "Ask about my car in plain words",
+    "A small read-only service in the cloud, keys kept in a vault, spend tracked",
+    "Answers in seconds, and nothing can drive or unlock the car" ] },
+  { name: "Home build machine", href: "/build-notes/claude-code-mac-mini/", steps: [
+    "Building with coding agents at home",
+    "Give agents room to work inside a locked box",
+    "My personal build lab",
+    "A machine agents can build on safely",
+    "Separate account, sandboxed Claude Code, secrets in 1Password, disk encrypted",
+    "I start builds from my phone, and my files and keys stay out of reach" ] },
+  { name: "This site", steps: [
+    "One home for my work and writing",
+    "Write in Markdown, let AI do the building",
+    "Personal site and lab",
+    "A site that's easy to add to and to explain",
+    "Astro and React on free hosting, rebuilt every hour",
+    "New essays appear within the hour, with no manual publishing" ] },
+];
+const cell = (k: keyof typeof pieces, cls: string) => ({ k, cls, ...pieces[k] });
+const outcomes = [
+  { ...pieces.pricing, k: "pricing", tag: "Recent" },
+  { ...pieces.coffee, k: "coffee", tag: "Recent" },
+  { ...pieces.insurance, k: "insurance", tag: "Earlier" },
+];
+const cells = [
+  cell("ai", "pillar left"), cell("trust", "pillar right"),
+  cell("lead", "row r2"), cell("domain", "row r3"), cell("tech", "row r4"),
+  cell("grow", "row r5 shared"), cell("character", "base found"),
+];
+---
+<section class="wrap block lmap" aria-labelledby="lm">
+  <p class="eyebrow" id="lm">How I deliver outcomes</p>
+  <div class="lm-grid">
+    <div class="lm-cell band top">
+      <span class="t">Business outcomes</span>
+      <span class="lm-parts">
+        {outcomes.map((o) => (
+          <button type="button" class="lm-part lm-pick" data-k={o.k} aria-controls="lm-panel">
+            <span class="lm-tag mono">{o.tag}</span><strong>{o.title}</strong>
+          </button>
+        ))}
+        <span class="lm-part lm-more">And more</span>
+      </span>
+    </div>
+    {cells.map((c) => (
+      <button type="button" class={`lm-cell ${c.cls}${c.parts ? " band" : ""}`} data-k={c.k} aria-controls="lm-panel">
+        {c.parts ? (
+          <>
+            <span class="t">{c.title}</span>
+            <span class="lm-parts">{c.parts.map((x) => <span class="lm-part">{x}</span>)}</span>
+          </>
+        ) : (
+          <><span class="t">{c.title}</span><span class="s">{c.sub}</span></>
+        )}
+      </button>
+    ))}
+  </div>
+  <div class="lm-panel" id="lm-panel" aria-live="polite">
+    <p class="lm-hint">Tap any part to see the problem it solves and the outcome.</p>
+    {Object.entries(pieces).map(([k, p]) => (
+      <div class="lm-detail" data-k={k} hidden>
+        <p class="lm-dt">{p.title}</p>
+        <p class="lm-prob"><span>Problem</span>{p.problem}</p>
+        <div class="lm-flow">
+          <div class="lm-ins">{p.ins.map((x) => <span class="lm-in">{x}</span>)}</div>
+          <span class="lm-arrow" aria-hidden="true">→</span>
+          <span class="lm-out"><span class="lm-ol">Outcome</span>{p.out}</span>
+        </div>
+        {p.note && <p class="lm-note">{p.note}</p>}
+        {p.split && (
+          <table class="lm-split">
+            <thead><tr><th>Job</th><th>With</th><th>I decide</th></tr></thead>
+            <tbody>{p.split.map(([a, b, c]) => <tr><td>{a}</td><td class="lm-with">{b}</td><td>{c}</td></tr>)}</tbody>
+          </table>
+        )}
+        {p.stack && (
+          <div class="lm-stack" aria-label="How it fits together">
+            <p class="lm-sh mono">How it fits together</p>
+            <div class="lm-cols">
+              {p.stack.map(([h, xs], i) => (
+                <div class={`lm-col${i === 0 ? " me" : ""}`}>
+                  <span class="lm-ch mono">{h}</span>
+                  {xs.map((x) => <span class="lm-chip">{x}</span>)}
+                </div>
+              ))}
+            </div>
+            <p class="lm-note">AI runs through almost everything I do. I stay at the start and the end of it.</p>
+          </div>
+        )}
+        {p.detail && <dl class="lm-dl">{p.detail.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}
+        {p.examples && <ul class="lm-ex">{p.examples.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>}
+        {p.shelf && (
+          <div class="lm-shelf">
+            {p.shelf.map(([t, by]) => <div class="lm-book"><strong>{t}</strong><span>{by}</span></div>)}
+            <div class="lm-book empty">Next book</div><div class="lm-book empty">Next book</div>
+          </div>
+        )}
+        {p.href && <a class="go" href={p.href}>Open {p.go} <span aria-hidden="true">→</span></a>}
+      </div>
+    ))}
+  </div>
+  <div class="ap" aria-labelledby="ap-h">
+    <p class="eyebrow" id="ap-h">From theme to outcome, applied</p>
+    <div class="ap-pick" role="group" aria-label="Pick a build">
+      {builds.map((bd, i) => <button type="button" class="ap-chip" data-b={String(i)} aria-pressed={i === 0 ? "true" : "false"}>{bd.name}</button>)}
+    </div>
+    {builds.map((bd, i) => (
+      <div class="ap-set" data-b={String(i)} hidden={i !== 0}>
+        <ol class="ap-steps">
+          {phases.map((ph, j) => (
+            <li class={j === phases.length - 1 ? "end" : ""}><span class="ap-ph mono">{j + 1}. {ph}</span><span class="ap-tx">{bd.steps[j]}</span></li>
+          ))}
+        </ol>
+        {bd.href && <a class="go" href={bd.href}>Read the build note <span aria-hidden="true">→</span></a>}
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector(".lmap");
+  root?.querySelectorAll<HTMLButtonElement>(".ap-chip").forEach((b) => {
+    b.addEventListener("click", () => {
+      root.querySelectorAll(".ap-chip").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
+      root.querySelectorAll<HTMLElement>(".ap-set").forEach((d) => (d.hidden = d.dataset.b !== b.dataset.b));
+    });
+  });
+  root?.querySelectorAll<HTMLButtonElement>(".lm-grid button[data-k]").forEach((b) => {
+    b.addEventListener("click", () => {
+      root.querySelectorAll(".lm-grid button[data-k]").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
+      root.querySelector(".lm-hint")?.setAttribute("hidden", "");
+      root.querySelectorAll<HTMLElement>(".lm-detail").forEach((d) => (d.hidden = d.dataset.k !== b.dataset.k));
+    });
+  });
+</script>
+
+<style>
+  .lmap .eyebrow { margin-bottom: .9rem; }
+  .lm-grid { display: grid; grid-template-columns: 8.5rem 1fr 1fr 8.5rem; grid-template-rows: repeat(5, auto) auto; gap: .6rem; }
+  .lm-cell { display: flex; flex-direction: column; justify-content: center; gap: .15rem; text-align: center; padding: .9rem .8rem; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; transition: border-color .15s, background .15s; }
+  .lm-cell .t { font-weight: 600; line-height: 1.25; }
+  .lm-cell .s { color: var(--muted); font-size: .8125rem; line-height: 1.3; }
+  .lm-cell:hover, .lm-cell[aria-pressed="true"] { border-color: var(--accent); }
+  .lm-cell[aria-pressed="true"] .t { color: var(--accent); }
+  .lm-cell.band { flex-direction: row; align-items: center; justify-content: flex-start; text-align: left; gap: .9rem; padding: .7rem .8rem; background: var(--surface-2); }
+  .band > .t { flex: 0 0 8.5rem; font-size: .9375rem; }
+  .lm-parts { flex: 1; display: flex; gap: .4rem; flex-wrap: wrap; }
+  .lm-part { flex: 1 1 6.5rem; padding: .5rem .55rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: .8125rem; line-height: 1.25; text-align: center; color: var(--ink); }
+  .base.band > .t { flex-basis: 6.5rem; }
+  .pillar.band { flex-direction: column; align-items: stretch; text-align: center; background: var(--accent-soft); }
+  .pillar.band > .t { flex: none; }
+  .pillar .lm-parts { flex-direction: column; flex: none; }
+  .pillar .lm-part { flex: none; }
+  .lm-split { width: 100%; border-collapse: collapse; margin-top: .9rem; font-size: .875rem; }
+  .lm-split th { text-align: left; font: 500 .6875rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0 .6rem .4rem 0; }
+  .lm-split td { padding: .45rem .6rem .45rem 0; border-top: 1px solid var(--line); vertical-align: top; }
+  .lm-split td:last-child { font-weight: 600; }
+  .lm-split .lm-with { color: var(--accent); font-family: var(--mono); font-size: .8125rem; }
+  .lm-stack { margin-top: 1rem; }
+  .lm-sh { margin: 0 0 .5rem !important; font-size: .6875rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .lm-cols { display: grid; grid-template-columns: .8fr 1fr 1.2fr 1fr; gap: .5rem; }
+  .lm-col { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: .6rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+  .lm-col.me { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+  .lm-col:not(:last-child)::after { content: "→"; position: absolute; right: -.5rem; top: 50%; transform: translate(50%, -50%); color: var(--accent); font-weight: 600; z-index: 1; }
+  .lm-ch { font-size: .625rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .lm-chip { padding: .3rem .45rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: .8125rem; line-height: 1.25; }
+  @media (max-width: 680px) { .lm-cols { grid-template-columns: 1fr 1fr; } .lm-col::after { display: none; } }
+  .lm-dl { margin: .9rem 0 0; display: grid; gap: .5rem; }
+  .lm-dl div { display: grid; grid-template-columns: 6rem 1fr; gap: .6rem; font-size: .875rem; }
+  .lm-dl dt { font-weight: 600; color: var(--accent); }
+  .lm-dl dd { margin: 0; }
+  .pillar { grid-row: 1 / 6; background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+  .pillar.left { grid-column: 1; } .pillar.right { grid-column: 4; }
+  .top { grid-column: 2 / 4; grid-row: 1; cursor: default; }
+  .top:hover { border-color: var(--line); }
+  .lm-pick { display: flex; flex-direction: column; gap: .2rem; font: inherit; cursor: pointer; transition: border-color .15s; }
+  .lm-pick strong { font-size: .875rem; font-weight: 600; }
+  .lm-pick:hover, .lm-pick[aria-pressed="true"] { border-color: var(--accent); }
+  .lm-pick[aria-pressed="true"] strong { color: var(--accent); }
+  .lm-tag { font-size: .625rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .lm-more { border-style: dashed; color: var(--muted); display: flex; align-items: center; justify-content: center; }
+  .row { grid-column: 2 / 4; } .r2 { grid-row: 2; } .r3 { grid-row: 3; } .r4 { grid-row: 4; } .r5 { grid-row: 5; }
+  .shared { background: var(--surface-2); }
+  .base { grid-row: 6; grid-column: 1 / 5; background: var(--surface-2); border-width: 2px; }
+  .lm-panel { margin-top: .75rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 1.1rem 1.2rem; min-height: 3.5rem; }
+  .lm-panel p { margin: 0; }
+  .lm-hint { color: var(--muted); }
+  .lm-dt { font: 500 var(--step--1)/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: .7rem !important; }
+  .lm-flow { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+  .lm-ins { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .lm-in { padding: .35rem .65rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); font-size: .875rem; }
+  .lm-arrow { color: var(--accent); font-size: var(--step-1); }
+  .lm-out { font-weight: 600; }
+  .lm-ex { margin: .7rem 0 0; padding-left: 1.1rem; }
+  .lm-detail .go { display: inline-block; margin-top: .7rem; }
+  .lm-shelf { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .8rem; }
+  .lm-book { width: 7rem; height: 9.5rem; border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; justify-content: flex-end; gap: .3rem; padding: .6rem; background: var(--accent-soft); font-size: .8125rem; line-height: 1.25; }
+  .lm-book span { color: var(--muted); font-size: .75rem; }
+  .lm-book.empty { background: var(--surface-2); border-style: dashed; justify-content: center; align-items: center; color: var(--muted); }
+  .lm-prob { margin-bottom: .8rem !important; }
+  .lm-prob span, .lm-ol { display: block; font: 500 .6875rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: .15rem; }
+  .ap { margin-top: 1.6rem; }
+  .ap .eyebrow { margin-bottom: .7rem; }
+  .ap-pick { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .8rem; }
+  .ap-chip { font: inherit; font-size: .875rem; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; }
+  .ap-chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .ap-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+  .ap-steps li { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: .85rem 1rem; display: flex; flex-direction: column; gap: .25rem; }
+  .ap-steps li.end { border-color: var(--accent); background: var(--accent-soft); }
+  .ap-steps li.end .ap-tx { font-weight: 600; }
+  .ap-ph { font-size: .75rem; color: var(--accent); }
+  .ap-tx { font-size: .9375rem; line-height: 1.4; }
+  .ap .go { display: inline-block; margin-top: .7rem; }
+  @media (max-width: 680px) { .ap-steps { grid-template-columns: 1fr; } }
+  .lm-steps { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: .9rem 0 0; padding: 0; }
+  .lm-steps li { padding: .35rem .7rem; border: 1px solid var(--line); border-radius: 999px; font-size: .8125rem; color: var(--muted); }
+  .lm-steps li:not(:last-child)::after { content: "→"; margin-left: .55rem; color: var(--accent); }
+  .lm-steps li.end { border-color: var(--accent); color: var(--accent); font-weight: 600; background: var(--accent-soft); }
+  .lm-note { margin-top: .6rem !important; color: var(--muted); font-size: .875rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lm-detail:not([hidden]) .lm-in, .lm-detail:not([hidden]) .lm-arrow, .lm-detail:not([hidden]) .lm-out { animation: lm-pop .35s ease-out both; }
+    .lm-detail:not([hidden]) .lm-in:nth-child(2) { animation-delay: .12s; }
+    .lm-detail:not([hidden]) .lm-in:nth-child(3) { animation-delay: .24s; }
+    .lm-detail:not([hidden]) .lm-arrow { animation-delay: .42s; }
+    .lm-detail:not([hidden]) .lm-out { animation-delay: .6s; }
+    @keyframes lm-pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  }
+  @media (max-width: 680px) {
+    .lm-cell.band { flex-direction: column; align-items: stretch; }
+    .pillar .lm-parts { flex-direction: row; }
+    .pillar .lm-part { flex: 1 1 6.5rem; }
+    .band > .t { flex: none; }
+    .lm-grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+    .pillar.left { grid-column: 1 / 3; grid-row: 1; } .pillar.right { grid-column: 1 / 3; grid-row: 7; }
+    .top { grid-column: 1 / 3; grid-row: 2; }
+    .row { grid-column: 1 / 3; } .r2 { grid-row: 3; } .r3 { grid-row: 4; } .r4 { grid-row: 5; } .r5 { grid-row: 6; }
+    .base { grid-row: 8; grid-column: 1 / 3; }
+  }
+</style>
