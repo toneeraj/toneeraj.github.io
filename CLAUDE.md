@@ -4,7 +4,7 @@ Neeraj's personal site, https://toneeraj.github.io/. Read GOALS.md first.
 
 ## How it is built
 
-- Astro with React components, deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `master`, on demand, and once a day.
+- Astro with React components, deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `master`, on demand, and every hour (the hourly run deploys only when a content repo has a new commit).
 - `site.config.mjs` lists the sections. Menu, home cards, section pages and search all come from it.
 - `scripts/sync-content.mjs` clones the content repos named there into `content/.sources/` before each build.
 - Run locally: `npm install`, then `npm run dev` and open the address it prints. `npm run build` makes `dist/`.

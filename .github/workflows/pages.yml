@@ -4,9 +4,10 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
-  # Picks up new posts in the content repos once a day, even when this repo has not changed.
+  # Picks up new posts in the content repos every hour, even when this repo has not changed.
+  # The deploy is skipped when the content repos have not moved since the live build.
   schedule:
-    - cron: "17 11 * * *"
+    - cron: "17 * * * *"
 
 permissions:
   contents: read
@@ -20,6 +21,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
 
@@ -40,15 +43,28 @@ jobs:
       - name: Fail if the build is empty
         run: test -f dist/index.html && test -f dist/build-notes/index.html
 
-      # Pages source must be set to GitHub Actions (Settings -> Pages), a one-time manual switch.
-      - uses: actions/configure-pages@v5
+      # On the hourly run, compare with what is live and stop if nothing moved.
+      - name: Compare with the live build
+        id: compare
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && curl -fsS https://toneeraj.github.io/build-info.json -o live.json && cmp -s live.json dist/build-info.json; then
+            echo "Nothing new since the live build."; echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
 
-      - uses: actions/upload-pages-artifact@v3
+      # Pages source must be set to GitHub Actions (Settings -> Pages), a one-time manual switch.
+      - if: steps.compare.outputs.changed == 'true'
+        uses: actions/configure-pages@v5
+
+      - if: steps.compare.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.changed == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
