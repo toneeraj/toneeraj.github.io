@@ -1,0 +1,55 @@
+---
+// Problems solved, each told in six steps from theme to outcome.
+// One Markdown file per problem in content/solved/ (see its README).
+import fs from "node:fs";
+import path from "node:path";
+import Base from "../layouts/Base.astro";
+import { parseFrontMatter } from "../lib/content.mjs";
+
+const dir = path.join(process.cwd(), "content/solved");
+const phases = [["theme", "Theme"], ["strategy", "Strategy"], ["program", "Program"], ["objective", "Objective"], ["tech", "Tech built"], ["outcome", "Outcome"]];
+const items = fs.readdirSync(dir)
+  .filter((f) => /^\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$/.test(f))
+  .sort().reverse()
+  .map((f) => {
+    const { fields } = parseFrontMatter(fs.readFileSync(path.join(dir, f), "utf8"), f);
+    for (const [k] of phases) if (!fields[k]) throw new Error(`${f}: missing ${k}`);
+    return { ...fields, id: f.slice(11, -3) };
+  });
+---
+<Base current="solved" title="Problems solved" description="Problems solved, each told from theme to outcome.">
+  <section class="wrap block" aria-labelledby="solved">
+    <div class="block-head">
+      <div>
+        <p class="eyebrow">From theme to outcome</p>
+        <h1 id="solved">Problems solved</h1>
+        <p class="lede">Each one in six steps: the theme, the strategy, the program it belongs to, the objective, what I built, and the outcome.</p>
+      </div>
+    </div>
+    {items.map((it) => (
+      <article class="sv" id={it.id} aria-labelledby={`h-${it.id}`}>
+        <h2 id={`h-${it.id}`}>{it.title}</h2>
+        <ol class="sv-steps">
+          {phases.map(([k, label], j) => (
+            <li class={k === "outcome" ? "end" : ""}><span class="sv-ph mono">{j + 1}. {label}</span><span class="sv-tx">{it[k]}</span></li>
+          ))}
+        </ol>
+        {it.link && <a class="go" href={it.link}>Read the build note <span aria-hidden="true">→</span></a>}
+      </article>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .lede { color: var(--muted); margin: .4rem 0 0; max-width: 40rem; }
+  .sv { margin-top: 2rem; }
+  .sv h2 { font-size: var(--step-1, 1.25rem); margin: 0 0 .7rem; }
+  .sv-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+  .sv-steps li { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: .85rem 1rem; display: flex; flex-direction: column; gap: .25rem; }
+  .sv-steps li.end { border-color: var(--accent); background: var(--accent-soft); }
+  .sv-steps li.end .sv-tx { font-weight: 600; }
+  .sv-ph { font-size: .75rem; color: var(--accent); }
+  .sv-tx { font-size: .9375rem; line-height: 1.4; }
+  .sv .go { display: inline-block; margin-top: .7rem; }
+  @media (max-width: 680px) { .sv-steps { grid-template-columns: 1fr; } }
+</style>

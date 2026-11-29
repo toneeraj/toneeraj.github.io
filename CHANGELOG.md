@@ -4,7 +4,7 @@ Each visible change to the site gets a version here. The version and the last up
 
 ## 2.1 (2026-11-29)
 - Home page shows a layered view of how I deliver outcomes. Each part opens to the problem it solved and the outcome.
-- Six phases, from theme to outcome, applied to three builds.
+- Problems solved get their own page, each told in six steps from theme to outcome, one file per problem.
 - A roadmap of what comes next and what each step unlocks.
 - Recent posts moved to their own Latest page.
 - Footer shows the version and the last updated date.

@@ -12,30 +12,6 @@ const pieces = {
   character: { parts: ["Integrity", "Inner Excellence"], problem: "It is easy to go through the day on autopilot, reacting instead of paying attention.", title: "Values", sub: "What everything rests on", ins: ["My interests", "What I'm reading", "An AI workflow"], out: "Inner Excellence essays", note: "An AI workflow turns what I care about and what I read into these essays. A build note on how it works is coming.", href: "/inner-excellence/", go: "Inner Excellence" },
   grow: { parts: ["Reading", "Building", "Writing"], problem: "Skills go stale without practice.", title: "How I grow", sub: "Keeps every layer current", ins: ["Reading", "Building", "Writing"], out: "The ideas behind all of it", shelf: [["Architected Intelligence", "Jacob Miller, Jeremy Mumford"]] },
 };
-const phases = ["Theme", "Strategy", "Program", "Objective", "Tech built", "Outcome"];
-const builds = [
-  { name: "Car assistant", href: "/build-notes/tesla-fleet-mcp/", steps: [
-    "AI that works in the real world, safely",
-    "Let an assistant read the car, never control it",
-    "My personal AI tools",
-    "Ask about my car in plain words",
-    "A small read-only service in the cloud, keys kept in a vault, spend tracked",
-    "Answers in seconds, and nothing can drive or unlock the car" ] },
-  { name: "Home build machine", href: "/build-notes/claude-code-mac-mini/", steps: [
-    "Building with coding agents at home",
-    "Give agents room to work inside a locked box",
-    "My personal build lab",
-    "A machine agents can build on safely",
-    "Separate account, sandboxed Claude Code, secrets in 1Password, disk encrypted",
-    "I start builds from my phone, and my files and keys stay out of reach" ] },
-  { name: "This site", steps: [
-    "One home for my work and writing",
-    "Write in Markdown, let AI do the building",
-    "Personal site and lab",
-    "A site that's easy to add to and to explain",
-    "Astro and React on free hosting, rebuilt every hour",
-    "New essays appear within the hour, with no manual publishing" ] },
-];
 const cell = (k: keyof typeof pieces, cls: string) => ({ k, cls, ...pieces[k] });
 const outcomes = [
   { ...pieces.pricing, k: "pricing", tag: "Recent" },
@@ -119,32 +95,11 @@ const cells = [
       </div>
     ))}
   </div>
-  <div class="ap" aria-labelledby="ap-h">
-    <p class="eyebrow" id="ap-h">From theme to outcome, applied</p>
-    <div class="ap-pick" role="group" aria-label="Pick a build">
-      {builds.map((bd, i) => <button type="button" class="ap-chip" data-b={String(i)} aria-pressed={i === 0 ? "true" : "false"}>{bd.name}</button>)}
-    </div>
-    {builds.map((bd, i) => (
-      <div class="ap-set" data-b={String(i)} hidden={i !== 0}>
-        <ol class="ap-steps">
-          {phases.map((ph, j) => (
-            <li class={j === phases.length - 1 ? "end" : ""}><span class="ap-ph mono">{j + 1}. {ph}</span><span class="ap-tx">{bd.steps[j]}</span></li>
-          ))}
-        </ol>
-        {bd.href && <a class="go" href={bd.href}>Read the build note <span aria-hidden="true">→</span></a>}
-      </div>
-    ))}
-  </div>
+  <a class="go lm-solved" href="/solved/">Problems solved, from theme to outcome <span aria-hidden="true">→</span></a>
 </section>
 
 <script>
   const root = document.querySelector(".lmap");
-  root?.querySelectorAll<HTMLButtonElement>(".ap-chip").forEach((b) => {
-    b.addEventListener("click", () => {
-      root.querySelectorAll(".ap-chip").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
-      root.querySelectorAll<HTMLElement>(".ap-set").forEach((d) => (d.hidden = d.dataset.b !== b.dataset.b));
-    });
-  });
   root?.querySelectorAll<HTMLButtonElement>(".lm-grid button[data-k]").forEach((b) => {
     b.addEventListener("click", () => {
       root.querySelectorAll(".lm-grid button[data-k]").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
@@ -185,6 +140,7 @@ const cells = [
   .lm-ch { font-size: .625rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .lm-chip { padding: .3rem .45rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: .8125rem; line-height: 1.25; }
   @media (max-width: 680px) { .lm-cols { grid-template-columns: 1fr 1fr; } .lm-col::after { display: none; } }
+  .lm-solved { display: inline-block; margin-top: .9rem; }
   .lm-dl { margin: .9rem 0 0; display: grid; gap: .5rem; }
   .lm-dl div { display: grid; grid-template-columns: 6rem 1fr; gap: .6rem; font-size: .875rem; }
   .lm-dl dt { font-weight: 600; color: var(--accent); }
@@ -219,19 +175,6 @@ const cells = [
   .lm-book.empty { background: var(--surface-2); border-style: dashed; justify-content: center; align-items: center; color: var(--muted); }
   .lm-prob { margin-bottom: .8rem !important; }
   .lm-prob span, .lm-ol { display: block; font: 500 .6875rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: .15rem; }
-  .ap { margin-top: 1.6rem; }
-  .ap .eyebrow { margin-bottom: .7rem; }
-  .ap-pick { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .8rem; }
-  .ap-chip { font: inherit; font-size: .875rem; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; }
-  .ap-chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-  .ap-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
-  .ap-steps li { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: .85rem 1rem; display: flex; flex-direction: column; gap: .25rem; }
-  .ap-steps li.end { border-color: var(--accent); background: var(--accent-soft); }
-  .ap-steps li.end .ap-tx { font-weight: 600; }
-  .ap-ph { font-size: .75rem; color: var(--accent); }
-  .ap-tx { font-size: .9375rem; line-height: 1.4; }
-  .ap .go { display: inline-block; margin-top: .7rem; }
-  @media (max-width: 680px) { .ap-steps { grid-template-columns: 1fr; } }
   .lm-steps { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: .9rem 0 0; padding: 0; }
   .lm-steps li { padding: .35rem .7rem; border: 1px solid var(--line); border-radius: 999px; font-size: .8125rem; color: var(--muted); }
   .lm-steps li:not(:last-child)::after { content: "→"; margin-left: .55rem; color: var(--accent); }

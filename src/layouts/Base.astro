@@ -48,6 +48,7 @@ const initials = site.name.split(" ").map((w) => w[0]).join("");
         {sections.map((s) => (
           <a href={s.href} aria-current={current === s.id ? "page" : undefined}>{s.title}</a>
         ))}
+        <a href="/solved/" aria-current={current === "solved" ? "page" : undefined}>Problems solved</a>
         <a href="/latest/" aria-current={current === "latest" ? "page" : undefined}>Latest</a>
         <a href={site.github} rel="noopener">GitHub</a>
       </nav>
@@ -68,6 +69,7 @@ const initials = site.name.split(" ").map((w) => w[0]).join("");
       <span>© {new Date().getFullYear()} {site.name} <span class="ver">· <a href={`${site.github}/toneeraj.github.io/blob/master/CHANGELOG.md`} rel="noopener">v{site.version}</a> · Updated <time datetime={updated}>{fmtDate(updated)}</time></span></span>
       <nav aria-label="Footer">
         {sections.map((s) => <a href={s.href}>{s.title}</a>)}
+        <a href="/solved/">Problems solved</a>
         <a href="/latest/">Latest</a>
         <a href={site.github} rel="noopener">GitHub</a>
       </nav>
