@@ -20,7 +20,7 @@ export const site = {
     "Neeraj Singh: architecture and product leadership for marketplace platforms. Build notes, essays and practice.",
   github: "https://github.com/toneeraj",
   // Bump with each visible change to the site, and add a line to CHANGELOG.md.
-  version: "2.2",
+  version: "2.3",
 };
 
 export const sections = [
@@ -52,5 +52,12 @@ export const sections = [
     // Filter chips on the section page; the order and glosses come from this file in the repo.
     facet: { field: "pillar", label: "Pillars", orderFile: "pillars.md" },
     homeCount: 3,
+  },
+  {
+    id: "contact",
+    title: "Contact",
+    kind: "page",
+    file: "content/contact.md",
+    blurb: "How to reach me.",
   },
 ];

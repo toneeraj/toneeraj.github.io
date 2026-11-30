@@ -2,6 +2,9 @@
 
 Each visible change to the site gets a version here. The version and the last updated date also show in the site's footer.
 
+## 2.3 (2026-11-30)
+- A Contact page, with LinkedIn and email, in the menu and footer.
+
 ## 2.2 (2026-11-30)
 - Problems solved adds in-house repricing, told in six steps.
 - On phones, the Values band no longer shows an empty gap.
