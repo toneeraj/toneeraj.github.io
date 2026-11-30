@@ -2,6 +2,10 @@
 
 Each visible change to the site gets a version here. The version and the last updated date also show in the site's footer.
 
+## 2.2 (2026-11-30)
+- Problems solved adds in-house repricing, told in six steps.
+- On phones, the Values band no longer shows an empty gap.
+
 ## 2.1 (2026-11-29)
 - Home page shows a layered view of how I deliver outcomes. Each part opens to the problem it solved and the outcome.
 - Problems solved get their own page, each told in six steps from theme to outcome, one file per problem.
