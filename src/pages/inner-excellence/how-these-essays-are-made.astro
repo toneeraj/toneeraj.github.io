@@ -1,0 +1,58 @@
+---
+// How the Inner Excellence essays are made: the workflow, how it learns, the tools.
+// The words are in content/how-essays-are-made.html; this file only lays them out.
+import fs from "node:fs";
+import path from "node:path";
+import Base from "../../layouts/Base.astro";
+
+const html = fs.readFileSync(path.join(process.cwd(), "content/how-essays-are-made.html"), "utf8");
+---
+<Base title="How these essays are made" description="How the Inner Excellence essays are written, edited and published, and how the writing rules improve only when a new version wins a blind test." current="inner-excellence">
+  <article class="how-page" set:html={html} />
+</Base>
+
+<style is:global>
+  /* Diagrams: the wide drawing on larger screens, a stacked one on phones. No sideways scrolling. */
+  .how-page .page-head h1 { max-width: 24ch; }
+  .how-page .how-tag { font-weight: 600; color: var(--accent); margin: 1rem 0 0; }
+  .how { display: flex; flex-direction: column; gap: clamp(2.25rem, 5vw, 3rem); padding-bottom: 3rem; }
+  .how section { max-width: 46rem; }
+  .how h2 { font-size: var(--step-2); font-weight: 600; margin: 0 0 .75rem; }
+  .how p { margin: 0 0 .85rem; font-size: 1.0625rem; line-height: 1.7; }
+  .how section:first-child p:first-of-type { font-size: 1.1875rem; line-height: 1.6; }
+  .how figure { margin: 1rem 0 0; }
+  .how .fig { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; }
+  .how .fig svg { display: block; width: 100%; height: auto; }
+  .how .fig svg.tall { display: none; max-width: 22rem; margin: 0 auto; }
+  .how .fig figcaption { font-size: var(--step--1); color: var(--muted); margin-top: .75rem; }
+  .how .svg-box { fill: var(--surface-2); stroke: var(--line); }
+  .how .svg-acc { fill: var(--accent-soft); stroke: var(--accent); }
+  .how .svg-h { font: 600 14px var(--sans); fill: var(--ink); }
+  .how .svg-s { font: 400 12px var(--sans); fill: var(--muted); }
+  .how .svg-line { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+  .how .svg-dash { stroke: var(--muted); stroke-width: 1.2; fill: none; stroke-dasharray: 4 4; }
+  .how .svg-head { fill: var(--accent); }
+  .how .tw { margin-top: 1rem; }
+  .how table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+  .how th, .how td { text-align: left; padding: .65rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .how th { font: 500 var(--step--1)/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .how td:first-child { font-weight: 600; white-space: nowrap; }
+  .how .imps { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .75rem; }
+  .how .imp { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1rem; min-width: 0; }
+  .how .imp-t { font-weight: 600; margin-bottom: .5rem; }
+  .how .imp-r { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: .9375rem; }
+  .how .now { color: var(--muted); }
+  .how .arr { color: var(--accent); }
+  .how .nxt { background: var(--accent-soft); color: var(--accent); padding: .1rem .55rem; border-radius: 99px; font-weight: 600; }
+  .how .foot { font: 500 var(--step--1)/1.4 var(--mono); color: var(--muted); border-top: 1px solid var(--line); padding-top: 1rem; }
+  @media (max-width: 40rem) {
+    .how .fig svg.wide { display: none; }
+    .how .fig svg.tall { display: block; }
+    .how table, .how tbody, .how tr, .how td { display: block; width: 100%; }
+    .how tr:first-child { display: none; }
+    .how tr { border-bottom: 1px solid var(--line); padding: .6rem 0; }
+    .how td { border: 0; padding: .2rem 0; white-space: normal; }
+    .how td:first-child { white-space: normal; font-size: 1.0625rem; }
+    .how td:not(:first-child)::before { content: attr(data-label); display: block; font: 500 var(--step--1)/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-top: .35rem; }
+  }
+</style>

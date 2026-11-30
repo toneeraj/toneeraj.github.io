@@ -1,0 +1,160 @@
+<!-- How these essays are made. Words live here; the page that shows it is src/pages/inner-excellence/how-these-essays-are-made.astro. -->
+<header class="page-head">
+  <div class="wrap">
+    <p class="eyebrow crumbs"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/inner-excellence/">Inner Excellence</a><span aria-hidden="true">/</span><span>Build notes</span></p>
+    <h1>How these essays are made</h1>
+    <p class="standfirst">I wanted what I read to show up in how I live a normal day. This is the system I built with AI to make that happen, and how it keeps getting better.</p>
+    <p class="how-tag">AI drafts. I curate. No rule ships until it proves it helps.</p>
+  </div>
+</header>
+<div class="wrap article how">
+<section>
+    <h2>Where this started</h2>
+    <p>I was reading a book, and I wanted its lessons to apply to me in my day-to-day, not just stay on the page. Reading something good is easy. Remembering it in the second it matters, in a slow line or a hard conversation, is not.</p>
+    <p>So the outcome I was after was simple: each morning, one short read that points at one ordinary moment in my day, and gives me one thing to notice there.</p>
+    <p>I started with just that. Claude wrote one read a day from teachers I chose. When a read missed, I told it why, and those corrections became the rules it writes by. Once the reads were worth keeping, I published them here. When I wanted them clearer for someone reading for the first time, I added an editor, and a test so a new rule has to prove it helps before it ships.</p>
+    <p>Each piece was added only when the one before it showed me what was missing. The rest of this page shows how the pieces fit.</p>
+  </section>
+
+  <section>
+    <h2>My part: the human in the loop</h2>
+    <p>The AI does the writing. I decide what it writes about and what it draws from. Three controls stay with me, and everything downstream follows them.</p>
+    <figure class="fig">
+      <svg class="wide" viewBox="0 0 640 200" role="img" aria-label="Three human controls, categories, sources and corrections, feed the writer and the rules">
+        <defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="svg-head"/></marker></defs>
+        <rect x="10" y="10" width="190" height="52" rx="8" class="svg-acc"/><text x="105" y="34" text-anchor="middle" class="svg-h">Categories</text><text x="105" y="51" text-anchor="middle" class="svg-s">what each day aims at</text>
+        <rect x="10" y="74" width="190" height="52" rx="8" class="svg-acc"/><text x="105" y="98" text-anchor="middle" class="svg-h">Sources</text><text x="105" y="115" text-anchor="middle" class="svg-s">which teachers it may quote</text>
+        <rect x="10" y="138" width="190" height="52" rx="8" class="svg-acc"/><text x="105" y="162" text-anchor="middle" class="svg-h">Corrections</text><text x="105" y="179" text-anchor="middle" class="svg-s">my replies to a day's essay</text>
+        <rect x="430" y="40" width="200" height="56" rx="8" class="svg-box"/><text x="530" y="64" text-anchor="middle" class="svg-h">Writer</text><text x="530" y="81" text-anchor="middle" class="svg-s">picks topic and passage</text>
+        <rect x="430" y="122" width="200" height="56" rx="8" class="svg-box"/><text x="530" y="146" text-anchor="middle" class="svg-h">Rules</text><text x="530" y="163" text-anchor="middle" class="svg-s">new version, then blind test</text>
+        <path d="M200 36C320 36 330 60 428 62" class="svg-line" marker-end="url(#c)"/>
+        <path d="M200 100C320 100 330 72 428 72" class="svg-line" marker-end="url(#c)"/>
+        <path d="M200 164C320 164 330 150 428 150" class="svg-line" marker-end="url(#c)"/>
+      </svg>
+      <svg class="tall" viewBox="0 0 320 386" role="img" aria-label="Categories and sources feed the writer; corrections feed the rules">
+        <defs><marker id="c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="svg-head"/></marker></defs>
+        <rect x="10" y="10" width="262" height="52" rx="8" class="svg-acc"/><text x="141" y="34" text-anchor="middle" class="svg-h">Categories</text><text x="141" y="51" text-anchor="middle" class="svg-s">what each day aims at</text>
+        <rect x="10" y="72" width="262" height="52" rx="8" class="svg-acc"/><text x="141" y="96" text-anchor="middle" class="svg-h">Sources</text><text x="141" y="113" text-anchor="middle" class="svg-s">which teachers it may quote</text>
+        <rect x="10" y="156" width="262" height="56" rx="8" class="svg-box"/><text x="141" y="180" text-anchor="middle" class="svg-h">Writer</text><text x="141" y="197" text-anchor="middle" class="svg-s">picks topic and passage</text>
+        <path d="M141 124V154" class="svg-line" marker-end="url(#c2)"/>
+        <path d="M272 36H298V184H274" class="svg-line" marker-end="url(#c2)"/>
+        <rect x="10" y="244" width="262" height="52" rx="8" class="svg-acc"/><text x="141" y="268" text-anchor="middle" class="svg-h">Corrections</text><text x="141" y="285" text-anchor="middle" class="svg-s">my replies to a day's essay</text>
+        <rect x="10" y="328" width="262" height="56" rx="8" class="svg-box"/><text x="141" y="352" text-anchor="middle" class="svg-h">Rules</text><text x="141" y="369" text-anchor="middle" class="svg-s">new version, then blind test</text>
+        <path d="M141 296V326" class="svg-line" marker-end="url(#c2)"/>
+      </svg>
+    </figure>
+    <div class="tw"><table>
+      <tr><th>Control</th><th>What I decided</th><th>How it steers the work</th></tr>
+      <tr><td data-label="Control">Categories</td><td data-label="What I decided">Four pillars and one movement: the default setting (seeing everything through myself), this is water (what's too close to notice), attention as a moral act (what I choose to look at), choose what you worship (what I give my life to), and the movement (how the shift actually happens).</td><td data-label="How it steers the work">The writer rotates through them by day, so every essay aims at one.</td></tr>
+      <tr><td data-label="Control">Sources</td><td data-label="What I decided">The teachers: Wallace, Suzuki, Murdoch, Weil, Epictetus, Marcus Aurelius, the Gita, Vivekananda. Seth Godin as an everyday opener.</td><td data-label="How it steers the work">Every quote comes from one of these teachers, never from anyone else. Before using a passage, the writer checks its exact wording against a published source. When I add a new teacher, I first decide where they fit: as a main voice, an everyday opener, or support for one pillar.</td></tr>
+      <tr><td data-label="Control">Corrections</td><td data-label="What I decided">When an essay reads wrong, I say so in plain words.</td><td data-label="How it steers the work">The pattern becomes a proposed rule and goes through the loop below.</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>The workflow</h2>
+    <p>Three stages, each with one job and a written charter. A change to one stage doesn't touch the others.</p>
+    <figure class="fig">
+      <svg class="wide" viewBox="0 0 640 230" role="img" aria-label="Writer to editor to publisher, with rules and quality check feeding the editor">
+        <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="svg-head"/></marker></defs>
+        <rect x="10" y="120" width="170" height="80" rx="8" class="svg-box"/>
+        <text x="95" y="150" text-anchor="middle" class="svg-h">Writer · 7am</text>
+        <text x="95" y="170" text-anchor="middle" class="svg-s">Picks a teaching,</text>
+        <text x="95" y="186" text-anchor="middle" class="svg-s">drafts the essay</text>
+        <rect x="235" y="120" width="170" height="80" rx="8" class="svg-acc"/>
+        <text x="320" y="150" text-anchor="middle" class="svg-h">Editor · 8am</text>
+        <text x="320" y="170" text-anchor="middle" class="svg-s">Title, structure, wording</text>
+        <text x="320" y="186" text-anchor="middle" class="svg-s">under the current rules</text>
+        <rect x="460" y="120" width="170" height="80" rx="8" class="svg-box"/>
+        <text x="545" y="150" text-anchor="middle" class="svg-h">Publisher · 9am</text>
+        <text x="545" y="170" text-anchor="middle" class="svg-s">Build check, then</text>
+        <text x="545" y="186" text-anchor="middle" class="svg-s">live on the site</text>
+        <path d="M180 160H233" class="svg-line" marker-end="url(#a)"/>
+        <path d="M405 160H458" class="svg-line" marker-end="url(#a)"/>
+        <rect x="235" y="14" width="170" height="60" rx="8" class="svg-box"/>
+        <text x="320" y="40" text-anchor="middle" class="svg-h">Rules, versioned</text>
+        <text x="320" y="58" text-anchor="middle" class="svg-s">passed a blind test</text>
+        <path d="M320 74V118" class="svg-line" marker-end="url(#a)"/>
+        <path d="M95 120C95 60 200 44 233 44" class="svg-dash"/>
+        <text x="60" y="60" class="svg-s">If the editor fails,</text>
+        <text x="60" y="76" class="svg-s">the writer's draft ships</text>
+      </svg>
+      <svg class="tall" viewBox="0 0 320 334" role="img" aria-label="Writer to editor to publisher, with versioned rules feeding the editor">
+        <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="svg-head"/></marker></defs>
+        <rect x="30" y="10" width="184" height="72" rx="8" class="svg-box"/><text x="122" y="38" text-anchor="middle" class="svg-h">Writer · 7am</text><text x="122" y="56" text-anchor="middle" class="svg-s">Picks a teaching,</text><text x="122" y="71" text-anchor="middle" class="svg-s">drafts the essay</text>
+        <rect x="30" y="112" width="184" height="72" rx="8" class="svg-acc"/><text x="122" y="140" text-anchor="middle" class="svg-h">Editor · 8am</text><text x="122" y="158" text-anchor="middle" class="svg-s">Title, structure, wording</text><text x="122" y="173" text-anchor="middle" class="svg-s">under the current rules</text>
+        <rect x="30" y="214" width="184" height="72" rx="8" class="svg-box"/><text x="122" y="242" text-anchor="middle" class="svg-h">Publisher · 9am</text><text x="122" y="260" text-anchor="middle" class="svg-s">Build check, then</text><text x="122" y="275" text-anchor="middle" class="svg-s">live on the site</text>
+        <path d="M122 82V110" class="svg-line" marker-end="url(#a2)"/>
+        <path d="M122 184V212" class="svg-line" marker-end="url(#a2)"/>
+        <rect x="228" y="118" width="84" height="60" rx="8" class="svg-box"/><text x="270" y="140" text-anchor="middle" class="svg-h">Rules</text><text x="270" y="157" text-anchor="middle" class="svg-s">versioned,</text><text x="270" y="171" text-anchor="middle" class="svg-s">blind-tested</text>
+        <path d="M228 148H216" class="svg-line" marker-end="url(#a2)"/>
+        <path d="M30 46H14V250H28" class="svg-dash"/>
+        <text x="14" y="312" class="svg-s">Dashed line: if the editor fails,</text>
+        <text x="14" y="328" class="svg-s">the writer's draft ships.</text>
+      </svg>
+      <figcaption>Each stage leaves a record of what it changed. The editor never blocks a day: the safe fallback is the writer's own draft.</figcaption>
+    </figure>
+    <div class="tw"><table>
+      <tr><th>Stage</th><th>Can change</th><th>Can never change</th></tr>
+      <tr><td data-label="Stage">Writer</td><td data-label="Can change">Everything in its draft</td><td data-label="Can never change">The source it quotes</td></tr>
+      <tr><td data-label="Stage">Editor</td><td data-label="Can change">Title, structure, wording</td><td data-label="Can never change">Meaning, the quote, its source, any caveat</td></tr>
+      <tr><td data-label="Stage">Publisher</td><td data-label="Can change">Nothing in the text</td><td data-label="Can never change">The essay itself. It copies it as given.</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Why it works: how it gets better</h2>
+    <p>The system doesn't rewrite its own rules. It learns from my edits. When I rewrite an essay, the pattern in my edit becomes a proposed rule. The rule gets a version number. An AI judge then reads the same five reference essays written under the old rules and the new ones, without knowing which is which. Only a winner ships. One rule that won: "tell the story in plain words, then quote only the key line."</p>
+    <figure class="fig">
+      <svg class="wide" viewBox="0 0 640 170" role="img" aria-label="Learning loop: human edit, proposed rule, new version, blind test, ships or is dropped">
+        <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="svg-head"/></marker></defs>
+        <rect x="10" y="20" width="130" height="56" rx="8" class="svg-box"/><text x="75" y="46" text-anchor="middle" class="svg-h">My edit</text><text x="75" y="63" text-anchor="middle" class="svg-s">one essay, rewritten</text>
+        <rect x="170" y="20" width="130" height="56" rx="8" class="svg-box"/><text x="235" y="46" text-anchor="middle" class="svg-h">Proposed rule</text><text x="235" y="63" text-anchor="middle" class="svg-s">the pattern, named</text>
+        <rect x="330" y="20" width="130" height="56" rx="8" class="svg-box"/><text x="395" y="46" text-anchor="middle" class="svg-h">New version</text><text x="395" y="63" text-anchor="middle" class="svg-s">with a changelog</text>
+        <rect x="490" y="20" width="140" height="56" rx="8" class="svg-acc"/><text x="560" y="46" text-anchor="middle" class="svg-h">Blind test</text><text x="560" y="63" text-anchor="middle" class="svg-s">old vs new, 5 essays</text>
+        <path d="M140 48H168" class="svg-line" marker-end="url(#b)"/><path d="M300 48H328" class="svg-line" marker-end="url(#b)"/><path d="M460 48H488" class="svg-line" marker-end="url(#b)"/>
+        <path d="M560 76V110H395" class="svg-line" marker-end="url(#b)"/>
+        <text x="410" y="104" class="svg-s">wins: ships to the editor</text>
+        <path d="M600 76V140H235V78" class="svg-dash" marker-end="url(#b)"/>
+        <text x="270" y="134" class="svg-s">loses: dropped, rethink the rule</text>
+      </svg>
+      <svg class="tall" viewBox="0 0 320 356" role="img" aria-label="Learning loop: my edit, proposed rule, new version, blind test; a winner ships, a loser is dropped">
+        <defs><marker id="b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="svg-head"/></marker></defs>
+        <rect x="50" y="10" width="200" height="50" rx="8" class="svg-box"/><text x="150" y="32" text-anchor="middle" class="svg-h">My edit</text><text x="150" y="49" text-anchor="middle" class="svg-s">one essay, rewritten</text>
+        <rect x="50" y="80" width="200" height="50" rx="8" class="svg-box"/><text x="150" y="102" text-anchor="middle" class="svg-h">Proposed rule</text><text x="150" y="119" text-anchor="middle" class="svg-s">the pattern, named</text>
+        <rect x="50" y="150" width="200" height="50" rx="8" class="svg-box"/><text x="150" y="172" text-anchor="middle" class="svg-h">New version</text><text x="150" y="189" text-anchor="middle" class="svg-s">with a changelog</text>
+        <rect x="50" y="220" width="200" height="50" rx="8" class="svg-acc"/><text x="150" y="242" text-anchor="middle" class="svg-h">Blind test</text><text x="150" y="259" text-anchor="middle" class="svg-s">old vs new, 5 essays</text>
+        <path d="M150 60V78" class="svg-line" marker-end="url(#b2)"/><path d="M150 130V148" class="svg-line" marker-end="url(#b2)"/><path d="M150 200V218" class="svg-line" marker-end="url(#b2)"/>
+        <path d="M150 270V282H82V296" class="svg-line" marker-end="url(#b2)"/>
+        <path d="M150 282H230V296" class="svg-line" marker-end="url(#b2)"/>
+        <rect x="10" y="298" width="144" height="54" rx="8" class="svg-acc"/><text x="82" y="321" text-anchor="middle" class="svg-h">Wins</text><text x="82" y="338" text-anchor="middle" class="svg-s">ships to the editor</text>
+        <rect x="160" y="298" width="140" height="54" rx="8" class="svg-box"/><text x="230" y="321" text-anchor="middle" class="svg-h">Loses</text><text x="230" y="338" text-anchor="middle" class="svg-s">dropped, rethink</text>
+        <path d="M290 298V105H252" class="svg-dash" marker-end="url(#b2)"/>
+      </svg>
+    </figure>
+  </section>
+
+  <section>
+    <h2>The tools</h2>
+    <div class="tw"><table>
+      <tr><th>Tool</th><th>What it does here</th></tr>
+      <tr><td data-label="Tool">Claude</td><td data-label="What it does here">Writes and edits each essay, guided by a reusable skill that holds the practice and the house rules.</td></tr>
+      <tr><td data-label="Tool">Scheduled runs</td><td data-label="What it does here">Three daily jobs, one per stage, run on their own each morning.</td></tr>
+      <tr><td data-label="Tool">Google Drive</td><td data-label="What it does here">The hand-off shelf between stages, and the archive of every draft.</td></tr>
+      <tr><td data-label="Tool">GitHub</td><td data-label="What it does here">Holds the published essays, the versioned rules and the record of every change.</td></tr>
+      <tr><td data-label="Tool">Build check</td><td data-label="What it does here">A small script that refuses any essay that won't render cleanly on the site.</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Where it can improve</h2>
+    <div class="imps">
+      <div class="imp"><div class="imp-t">Test set</div><div class="imp-r"><span class="now">5 essays</span><span class="arr">→</span><span class="nxt">20+ essays</span></div></div>
+      <div class="imp"><div class="imp-t">Who checks the judge</div><div class="imp-r"><span class="now">AI only</span><span class="arr">→</span><span class="nxt">AI + my monthly read</span></div></div>
+      <div class="imp"><div class="imp-t">Hand-offs</div><div class="imp-r"><span class="now">On a clock</span><span class="arr">→</span><span class="nxt">When the draft lands</span></div></div>
+      <div class="imp"><div class="imp-t">Edits</div><div class="imp-r"><span class="now">Hidden</span><span class="arr">→</span><span class="nxt">Shown on each essay</span></div></div>
+      <div class="imp"><div class="imp-t">Genres</div><div class="imp-r"><span class="now">Self-development</span><span class="arr">→</span><span class="nxt">One rule set per genre</span></div></div>
+    </div>
+  </section>
+  <footer class="foot">Page version 1.0 · Written 30 November 2026</footer>
+</div>

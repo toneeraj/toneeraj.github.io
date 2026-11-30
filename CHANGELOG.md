@@ -2,6 +2,10 @@
 
 Each visible change to the site gets a version here. The version and the last updated date also show in the site's footer.
 
+## 2.7 (2026-11-30)
+- New page: how the Inner Excellence essays are made, with the workflow, how the writing rules improve and the tools. Its diagrams stack on phones.
+- Problems solved adds the self-publishing essays, told in six steps, with a link to that page, and drops the entry about this site.
+
 ## 2.6 (2026-11-29)
 - The site now lives at toneeraj.com. The old toneeraj.github.io address sends visitors there.
 
