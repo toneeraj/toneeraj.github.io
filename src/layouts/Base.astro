@@ -13,8 +13,13 @@ const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const desc = description || site.description;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 // Last updated: the later of the site's latest commit and its newest post.
-let commitDay = new Date().toISOString().slice(0, 10);
-try { commitDay = execSync("git log -1 --format=%cs", { encoding: "utf8" }).trim() || commitDay; } catch {}
+// Dates are shown in Neeraj's own time zone, not the build machine's (UTC).
+const localDay = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+let commitDay = localDay(new Date());
+try {
+  const ts = Number(execSync("git log -1 --format=%ct", { encoding: "utf8" }).trim());
+  if (ts) commitDay = localDay(new Date(ts * 1000));
+} catch {}
 const newestPost = sections.flatMap((s) => s.posts || []).map((p) => String(p.date).slice(0, 10)).sort().pop() || "";
 const updated = newestPost > commitDay ? newestPost : commitDay;
 const initials = site.name.split(" ").map((w) => w[0]).join("");

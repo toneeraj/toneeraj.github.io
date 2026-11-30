@@ -2,11 +2,14 @@
 
 Each visible change to the site gets a version here. The version and the last updated date also show in the site's footer.
 
-## 2.4 (2026-11-30)
+## 2.5 (2026-11-29)
+- The "Updated" date in the footer now follows US Eastern time instead of UTC, so it no longer shows the next day in the evening.
+
+## 2.4 (2026-11-29)
 - The home page heading and buttons no longer depend on an animation to appear, so they show in previews and screenshot tools too.
 - Browsers that force a dark look on light pages now leave the site's own colors alone, so page headings keep their contrast.
 
-## 2.3 (2026-11-30)
+## 2.3 (2026-11-29)
 - A Contact page, with LinkedIn and email, in the menu and footer.
 
 ## 2.2 (2026-11-30)
