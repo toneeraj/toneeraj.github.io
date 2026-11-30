@@ -1,5 +1,6 @@
 ---
 title: In-house repricing
+kind: work
 theme: Own the systems that set our prices
 strategy: Replace a vendor's repricing tool with a platform we control, without disrupting sales
 program: Marketplace pricing

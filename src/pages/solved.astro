@@ -16,6 +16,11 @@ const items = fs.readdirSync(dir)
     for (const [k] of phases) if (!fields[k]) throw new Error(`${f}: missing ${k}`);
     return { ...fields, id: f.slice(11, -3) };
   });
+// Work for an employer or client (kind: work) comes first; personal builds follow.
+const groups = [
+  ["Work", items.filter((it) => it.kind === "work")],
+  ["Side builds", items.filter((it) => it.kind !== "work")],
+].filter(([, list]) => list.length);
 ---
 <Base current="solved" title="Problems solved" description="Problems solved, each told from theme to outcome.">
   <section class="wrap block" aria-labelledby="solved">
@@ -26,30 +31,39 @@ const items = fs.readdirSync(dir)
         <p class="lede">Each one in six steps: the theme, the strategy, the program it belongs to, the objective, what I built, and the outcome.</p>
       </div>
     </div>
-    {items.map((it) => (
-      <article class="sv" id={it.id} aria-labelledby={`h-${it.id}`}>
-        <h2 id={`h-${it.id}`}>{it.title}</h2>
-        <ol class="sv-steps">
-          {phases.map(([k, label], j) => (
-            <li class={k === "outcome" ? "end" : ""}><span class="sv-ph mono">{j + 1}. {label}</span><span class="sv-tx">{it[k]}</span></li>
-          ))}
-        </ol>
-        {it.link && <a class="go" href={it.link}>Read the build note <span aria-hidden="true">→</span></a>}
-      </article>
+    {groups.map(([name, list]) => (
+      <div class="sv-group">
+        <h2 class="sv-gh">{name}</h2>
+        {list.map((it) => (
+          <article class="sv" id={it.id} aria-labelledby={`h-${it.id}`}>
+            <h3 id={`h-${it.id}`}>{it.title}</h3>
+            <dl class="sv-steps">
+              {phases.map(([k, label]) => (
+                <div class={k === "outcome" ? "end" : ""}><dt>{label}</dt><dd>{it[k]}</dd></div>
+              ))}
+            </dl>
+            {it.link && <a class="go" href={it.link}>Read the build note <span aria-hidden="true">→</span></a>}
+          </article>
+        ))}
+      </div>
     ))}
   </section>
 </Base>
 
 <style>
   .lede { color: var(--muted); margin: .4rem 0 0; max-width: 40rem; }
-  .sv { margin-top: 2rem; }
-  .sv h2 { font-size: var(--step-1, 1.25rem); margin: 0 0 .7rem; }
-  .sv-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
-  .sv-steps li { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: .85rem 1rem; display: flex; flex-direction: column; gap: .25rem; }
-  .sv-steps li.end { border-color: var(--accent); background: var(--accent-soft); }
-  .sv-steps li.end .sv-tx { font-weight: 600; }
-  .sv-ph { font-size: .75rem; color: var(--accent); }
-  .sv-tx { font-size: .9375rem; line-height: 1.4; }
-  .sv .go { display: inline-block; margin-top: .7rem; }
-  @media (max-width: 680px) { .sv-steps { grid-template-columns: 1fr; } }
+  .sv-group { margin-top: 2.5rem; }
+  .sv-gh { font: 500 var(--step--1)/1.3 var(--sans); color: var(--muted); margin: 0; padding-bottom: .6rem; border-bottom: 1px solid var(--ink); }
+  .sv { padding: 1.5rem 0 1.75rem; border-bottom: 1px solid var(--line); }
+  .sv h3 { font: 600 var(--step-2)/1.25 var(--serif); margin: 0 0 1rem; }
+  .sv-steps { margin: 0; display: grid; gap: .5rem; max-width: 46rem; }
+  .sv-steps div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1.25rem; }
+  .sv-steps dt { color: var(--muted); font-size: .9375rem; }
+  .sv-steps dd { margin: 0; line-height: 1.5; }
+  .sv-steps .end dd { font-weight: 600; }
+  .sv .go { display: inline-block; margin-top: 1rem; }
+  @media (max-width: 40rem) {
+    .sv-steps div { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+    .sv-steps { gap: .8rem; }
+  }
 </style>

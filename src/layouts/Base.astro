@@ -22,7 +22,9 @@ try {
 } catch {}
 const newestPost = sections.flatMap((s) => s.posts || []).map((p) => String(p.date).slice(0, 10)).sort().pop() || "";
 const updated = newestPost > commitDay ? newestPost : commitDay;
-const initials = site.name.split(" ").map((w) => w[0]).join("");
+// The header keeps to a few items on one line: the work first, then the writing,
+// then contact. Sections still being written ("soon"), Latest and GitHub sit in the footer.
+const headerSections = sections.filter((s) => s.kind !== "soon");
 ---
 <!doctype html>
 <html lang="en">
@@ -38,8 +40,8 @@ const initials = site.name.split(" ").map((w) => w[0]).join("");
   <meta property="og:url" content={canonical} />
   <!-- The page draws its own dark mode, so browsers should not force-darken it. -->
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#F5F7F9" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0A0F14" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#FBFBFA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121518" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script is:inline>
     try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -49,15 +51,13 @@ const initials = site.name.split(" ").map((w) => w[0]).join("");
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/" aria-current={current === "home" ? "page" : undefined}>
-        <span class="mark" aria-hidden="true">{initials}</span>{site.name}
+        {site.name}
       </a>
       <nav class="nav" id="site-nav" aria-label="Site">
-        {sections.map((s) => (
+        <a href="/solved/" aria-current={current === "solved" ? "page" : undefined}>Problems solved</a>
+        {headerSections.map((s) => (
           <a href={s.href} aria-current={current === s.id ? "page" : undefined}>{s.title}</a>
         ))}
-        <a href="/solved/" aria-current={current === "solved" ? "page" : undefined}>Problems solved</a>
-        <a href="/latest/" aria-current={current === "latest" ? "page" : undefined}>Latest</a>
-        <a href={site.github} rel="noopener">GitHub</a>
       </nav>
       <div class="tools">
         <Palette client:idle />

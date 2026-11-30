@@ -35,16 +35,16 @@ const html = fs.readFileSync(path.join(process.cwd(), "content/how-essays-are-ma
   .how .tw { margin-top: 1rem; }
   .how table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
   .how th, .how td { text-align: left; padding: .65rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .how th { font: 500 var(--step--1)/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .how th { font: 500 var(--step--1)/1.3 var(--sans); color: var(--muted); }
   .how td:first-child { font-weight: 600; white-space: nowrap; }
   .how .imps { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .75rem; }
-  .how .imp { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1rem; min-width: 0; }
+  .how .imp { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .9rem 1rem; min-width: 0; }
   .how .imp-t { font-weight: 600; margin-bottom: .5rem; }
   .how .imp-r { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: .9375rem; }
   .how .now { color: var(--muted); }
   .how .arr { color: var(--accent); }
   .how .nxt { background: var(--accent-soft); color: var(--accent); padding: .1rem .55rem; border-radius: 99px; font-weight: 600; }
-  .how .foot { font: 500 var(--step--1)/1.4 var(--mono); color: var(--muted); border-top: 1px solid var(--line); padding-top: 1rem; }
+  .how .foot { font: 500 var(--step--1)/1.4 var(--sans); color: var(--muted); border-top: 1px solid var(--line); padding-top: 1rem; }
   @media (max-width: 40rem) {
     .how .fig svg.wide { display: none; }
     .how .fig svg.tall { display: block; }
@@ -53,6 +53,6 @@ const html = fs.readFileSync(path.join(process.cwd(), "content/how-essays-are-ma
     .how tr { border-bottom: 1px solid var(--line); padding: .6rem 0; }
     .how td { border: 0; padding: .2rem 0; white-space: normal; }
     .how td:first-child { white-space: normal; font-size: 1.0625rem; }
-    .how td:not(:first-child)::before { content: attr(data-label); display: block; font: 500 var(--step--1)/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-top: .35rem; }
+    .how td:not(:first-child)::before { content: attr(data-label); display: block; font: 500 var(--step--1)/1.3 var(--sans); color: var(--muted); margin-top: .35rem; }
   }
 </style>
