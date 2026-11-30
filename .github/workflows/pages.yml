@@ -47,7 +47,7 @@ jobs:
       - name: Compare with the live build
         id: compare
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && curl -fsS https://toneeraj.github.io/build-info.json -o live.json && cmp -s live.json dist/build-info.json; then
+          if [ "${{ github.event_name }}" = "schedule" ] && curl -fsS https://toneeraj.com/build-info.json -o live.json && cmp -s live.json dist/build-info.json; then
             echo "Nothing new since the live build."; echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"

@@ -1,6 +1,6 @@
 # toneeraj.github.io
 
-Neeraj's personal site, https://toneeraj.github.io/. Read GOALS.md first.
+Neeraj's personal site, https://toneeraj.com/ (custom domain on GitHub Pages; the Tesla key file must keep working there). Read GOALS.md first.
 
 ## How it is built
 

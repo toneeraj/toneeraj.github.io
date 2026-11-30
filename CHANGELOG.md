@@ -2,6 +2,9 @@
 
 Each visible change to the site gets a version here. The version and the last updated date also show in the site's footer.
 
+## 2.6 (2026-11-29)
+- The site now lives at toneeraj.com. The old toneeraj.github.io address sends visitors there.
+
 ## 2.5 (2026-11-29)
 - The "Updated" date in the footer now follows US Eastern time instead of UTC, so it no longer shows the next day in the evening.
 
