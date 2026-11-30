@@ -186,7 +186,7 @@ const cells = [
     .lm-detail:not([hidden]) .lm-in:nth-child(3) { animation-delay: .24s; }
     .lm-detail:not([hidden]) .lm-arrow { animation-delay: .42s; }
     .lm-detail:not([hidden]) .lm-out { animation-delay: .6s; }
-    @keyframes lm-pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @keyframes lm-pop { from { transform: translateY(6px); } to { transform: none; } }
   }
   @media (max-width: 680px) {
     .lm-cell.band { flex-direction: column; align-items: stretch; }

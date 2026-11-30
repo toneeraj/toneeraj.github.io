@@ -31,6 +31,8 @@ const initials = site.name.split(" ").map((w) => w[0]).join("");
   <meta property="og:description" content={desc} />
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonical} />
+  <!-- The page draws its own dark mode, so browsers should not force-darken it. -->
+  <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#F5F7F9" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0A0F14" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
