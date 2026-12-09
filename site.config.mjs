@@ -20,7 +20,7 @@ export const site = {
     "Neeraj Singh: architecture and product leadership for marketplace platforms. Build notes, essays and practice.",
   github: "https://github.com/toneeraj",
   // Bump with each visible change to the site, and add a line to CHANGELOG.md.
-  version: "2.7",
+  version: "2.8",
 };
 
 export const sections = [
@@ -51,6 +51,16 @@ export const sections = [
     date: "originally_sent",
     // Filter chips on the section page; the order and glosses come from this file in the repo.
     facet: { field: "pillar", label: "Pillars", orderFile: "pillars.md" },
+    homeCount: 3,
+  },
+  {
+    id: "working-well",
+    title: "Working well",
+    kind: "posts",
+    blurb: "Short pieces on communication, writing and working with people.",
+    // Files live in this repo, one per piece; each is published on Neeraj's yes, never on a schedule.
+    source: { dir: "content/working-well" },
+    date: "date",
     homeCount: 3,
   },
   {

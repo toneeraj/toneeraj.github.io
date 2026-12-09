@@ -19,6 +19,7 @@ It is also my launch pad: when I learn a new tool or AI feature, I try it here f
 - Build notes: learning by building.
 - Product and architecture: first essays and a reading list on the way.
 - Inner Excellence: short essays on staying grounded and paying attention.
+- Working well: short pieces on communication, writing and working with people, published when I say.
 
 ## Plans and ideas
 
