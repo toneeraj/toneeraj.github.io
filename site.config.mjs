@@ -20,7 +20,7 @@ export const site = {
     "Neeraj Singh: architecture and product leadership for marketplace platforms. Build notes, essays and practice.",
   github: "https://github.com/toneeraj",
   // Bump with each visible change to the site, and add a line to CHANGELOG.md.
-  version: "2.8",
+  version: "2.9",
 };
 
 export const sections = [
@@ -61,6 +61,17 @@ export const sections = [
     // Files live in this repo, one per piece; each is published on Neeraj's yes, never on a schedule.
     source: { dir: "content/working-well" },
     date: "date",
+    homeCount: 3,
+  },
+  {
+    id: "sketch-notes",
+    title: "Sketch notes",
+    kind: "posts",
+    blurb: "What I'm learning about work, technology and architecture, one picture at a time.",
+    // One picture per post, published on Neeraj's yes. Topic is one of the names in content/sketch-notes/topics.md.
+    source: { dir: "content/sketch-notes" },
+    date: "date",
+    facet: { field: "topic", label: "Topics", orderFile: "content/sketch-notes/topics.md" },
     homeCount: 3,
   },
   {

@@ -2,6 +2,9 @@
 
 Each visible change to the site gets a version here. The version and the last updated date also show in the site's footer.
 
+## 2.9 (2026-12-10)
+- New section, Sketch notes: one-picture learnings on work, technology and architecture, with a filter by topic, in the menu after Working well. First post: Release Ideas at the Rate Your Team Can Absorb Them.
+
 ## 2.8 (2026-12-09)
 - New section, Working well: short pieces on communication, writing and working with people, in the menu after Inner Excellence. First piece: Put the Answer in the First Sentence, with a hand-drawn sketch.
 
