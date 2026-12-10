@@ -8,7 +8,7 @@ sources:
 
 There's a writing rule the U.S. Army teaches every soldier, and it works just as well in an office: **put the answer in the first sentence.**
 
-![Sketch: on the left, a reader is lost in a long page with the point at the very bottom; on the right, the point comes first and the reader gets it.](/sketches/bottom-line-up-front.svg)
+![Sketch: on the left, a reader is lost in a long page with the point at the very bottom; on the right, the point comes first and the reader gets it.](/sketches/bottom-line-up-front.svg "Sketch made with AI (Claude) from my brief.")
 
 It's called BLUF, short for Bottom Line Up Front. Army reports are read by people making decisions under time pressure, so the rule is simple: the conclusion comes first, the reasons come after. Nobody should have to read three paragraphs to find out what you're actually saying.
 

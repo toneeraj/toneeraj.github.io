@@ -42,7 +42,9 @@ function markdown(s) {
     renderer: {
       image({ href, title, text }) {
         const src = /^(https?:)?\//.test(href) ? href : `/media/${s.id}/${href.replace(/^(\.\.\/)?assets\//, "")}`;
-        return `<figure><img src="${src}" alt="${text.replace(/"/g, "&quot;")}" loading="lazy"></figure>`;
+        // A title in the Markdown image becomes the caption shown under it, e.g. ![alt](/sketches/x.svg "Sketch made with AI (Claude) from my brief.")
+        const cap = title ? `<figcaption>${title.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</figcaption>` : "";
+        return `<figure><img src="${src}" alt="${text.replace(/"/g, "&quot;")}" loading="lazy">${cap}</figure>`;
       },
       link({ href, tokens }) {
         const external = /^https?:/.test(href) && !href.startsWith(site.url);
