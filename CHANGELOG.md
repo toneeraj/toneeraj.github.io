@@ -2,6 +2,9 @@
 
 Each visible change to the site gets a version here. The version and the last updated date also show in the site's footer.
 
+## 2.11 (2026-12-11)
+- A post revised after it was first published now shows "Updated" and the revision date next to its original date. First used by five Inner Excellence essays rewritten for clarity.
+
 ## 2.10 (2026-12-10)
 - How these essays are made, page version 1.1: a short part on pieces Neeraj writes himself, what differs from the daily essays, and a link to Working well, with a line saying the writing is his and sketches are drawn by AI from his brief.
 - Images can carry a caption. The Working well sketch now says it was made with AI (Claude) from his brief.

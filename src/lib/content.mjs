@@ -90,6 +90,7 @@ function readPosts(s) {
         title: fields.title,
         titleHtml: inline(m, fields.title),
         date: fields[s.date || "date"] || fileDate,
+        updated: fields.updated || "",
         standfirst: fields.standfirst || "",
         standfirstHtml: inline(m, fields.standfirst),
         status: fields.status || "",
