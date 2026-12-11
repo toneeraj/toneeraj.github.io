@@ -2,6 +2,10 @@
 
 Each visible change to the site gets a version here. The version and the last updated date also show in the site's footer.
 
+## 2.13 (2026-12-11)
+- Inner Excellence, Working well and Sketch notes are now one section, Working well, newest first, with a filter for Guides, Sketches and Pieces. Guides keep the name Inner Excellence as their series.
+- Every old address redirects: the two old section pages open Working well filtered to guides or sketches, and each moved post opens at its new address.
+
 ## 2.12 (2026-12-11)
 - Inner Excellence now shows short illustrated guides, each with its full essay one click behind it. First guide: Do Your Part, Then Let Go.
 - The daily essays came off the site. Their files stay in the essays repo, and every old essay address redirects to the section page, or to the guide that replaced it.

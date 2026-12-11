@@ -1,6 +1,7 @@
 ---
 title: Put the Answer in the First Sentence
 date: 2026-12-09
+kind: Piece
 standfirst: BLUF, short for bottom line up front, is a U.S. Army writing rule that works just as well in an office. The conclusion comes first and the reasons after.
 sources:
   - U.S. Army Regulation 25-50, Preparing and Managing Correspondence

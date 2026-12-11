@@ -115,6 +115,7 @@ function readPosts(s) {
         standfirstHtml: inline(m, fields.standfirst),
         status: fields.status || "",
         facet: s.facet ? fields[s.facet.field] || "" : "",
+        series: fields.series || "",
         links,
         sources: (fields.sources || []).map((x) => inline(m, x)),
         html: m.parse(main),

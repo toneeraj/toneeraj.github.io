@@ -10,7 +10,7 @@ export function getStaticPaths() {
 const { s } = Astro.props;
 const list = (s.posts || []).map((p) => ({
   href: p.href, title: p.title, standfirst: p.standfirst, facet: p.facet, dateLabel: fmtDate(p.date),
-  haystack: `${p.title} ${p.standfirst} ${p.facet}`.toLowerCase(),
+  haystack: `${p.title} ${p.standfirst} ${p.facet} ${p.series}`.toLowerCase(),
 }));
 ---
 <Base title={s.title} description={s.blurb} current={s.id}>

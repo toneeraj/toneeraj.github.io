@@ -1,6 +1,8 @@
 ---
 title: Do Your Part, Then Let Go
 date: 2026-12-11
+kind: Guide
+series: Inner Excellence
 standfirst: Three steps for anything you do for someone. Turn the wish into one small action, hand it over without the receipt, then stop checking.
 essay: do-your-part-then-let-go
 ---

@@ -25,6 +25,7 @@ const { s, p, newer, older } = Astro.props;
           {p.updated && p.updated !== p.date && <span>Updated <time datetime={p.updated}>{fmtDate(p.updated)}</time></span>}
           <span>{p.minutes} min read</span>
           {p.facet && <a class="chip" href={`${s.href}?${(s.facet?.label || "filter").toLowerCase()}=${encodeURIComponent(p.facet)}`}>{p.facet}</a>}
+          {p.series && <span>{p.series} series</span>}
           {p.status && <span class="pill live">{p.status}</span>}
         </div>
         {p.links.length > 0 && (

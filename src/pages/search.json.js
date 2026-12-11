@@ -6,7 +6,7 @@ export function GET() {
   const pages = sections.map((s) => ({ href: s.href, title: s.title, section: "Section", date: "", haystack: `${s.title} ${s.blurb}`.toLowerCase() }));
   const posts = allPosts.map((p) => ({
     href: p.href, title: p.title, section: p.sectionTitle, date: p.date,
-    haystack: `${p.title} ${p.standfirst} ${p.facet} ${p.sectionTitle}`.toLowerCase(),
+    haystack: `${p.title} ${p.standfirst} ${p.facet} ${p.series} ${p.sectionTitle}`.toLowerCase(),
   }));
   return new Response(JSON.stringify([...pages, ...posts]), { headers: { "Content-Type": "application/json" } });
 }

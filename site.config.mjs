@@ -20,7 +20,7 @@ export const site = {
     "Neeraj Singh: architecture and product leadership for marketplace platforms. Build notes, essays and practice.",
   github: "https://github.com/toneeraj",
   // Bump with each visible change to the site, and add a line to CHANGELOG.md.
-  version: "2.12",
+  version: "2.13",
 };
 
 export const sections = [
@@ -42,37 +42,17 @@ export const sections = [
     note: "First essays and a reading list on the way.",
   },
   {
-    id: "inner-excellence",
-    title: "Inner Excellence",
-    kind: "posts",
-    blurb:
-      "The human side of me. Short illustrated guides to staying grounded and paying attention, each with the full essay behind it. I publish a guide only after I've practiced it.",
-    // One guide per file, published on Neeraj's yes, never on a schedule. A guide's full essay sits in essays/.
-    // The daily essays that used to show here stay in toneeraj/inner-excellence-articles; their old
-    // addresses redirect (see content/inner-excellence/retired.md).
-    source: { dir: "content/inner-excellence" },
-    date: "date",
-    homeCount: 3,
-  },
-  {
     id: "working-well",
     title: "Working well",
     kind: "posts",
-    blurb: "Short pieces on communication, writing and working with people.",
-    // Files live in this repo, one per piece; each is published on Neeraj's yes, never on a schedule.
+    blurb:
+      "How I try to work and live well. Short illustrated guides from my Inner Excellence practice, sketch notes on what I'm learning, and short pieces on communication and working with people. I publish a guide only after I've practiced it.",
+    // One file per piece in this repo, each published on Neeraj's yes, never on a schedule.
+    // `kind:` is Guide, Sketch or Piece (content/working-well/kinds.md); guides also carry `series: Inner Excellence`.
+    // Inner Excellence and Sketch notes were their own sections until v2.13; their old addresses redirect (astro.config.mjs).
     source: { dir: "content/working-well" },
     date: "date",
-    homeCount: 3,
-  },
-  {
-    id: "sketch-notes",
-    title: "Sketch notes",
-    kind: "posts",
-    blurb: "What I'm learning about work, technology and architecture, one picture at a time.",
-    // One picture per post, published on Neeraj's yes. Topic is one of the names in content/sketch-notes/topics.md.
-    source: { dir: "content/sketch-notes" },
-    date: "date",
-    facet: { field: "topic", label: "Topics", orderFile: "content/sketch-notes/topics.md" },
+    facet: { field: "kind", label: "Type", orderFile: "content/working-well/kinds.md" },
     homeCount: 3,
   },
   {

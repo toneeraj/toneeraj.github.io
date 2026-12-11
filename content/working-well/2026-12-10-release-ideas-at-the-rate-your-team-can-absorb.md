@@ -1,8 +1,8 @@
 ---
 title: Release Ideas at the Rate Your Team Can Absorb Them
 date: 2026-12-10
+kind: Sketch
 standfirst: A lesson Jeff Bezos says he learned from a colleague at Amazon, in one sketch.
-topic: Work
 sources:
   - Jeff Bezos, retelling advice from former Amazon executive Jeff Wilke. Clip: [Bezos: 'You Have Enough Ideas to Destroy Amazon' | How to Scale Invention](https://www.youtube.com/watch?v=x698t2pKgT0) (Snippet Circus, YouTube, October 2025)
 ---
