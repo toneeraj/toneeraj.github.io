@@ -2,6 +2,10 @@
 
 Each visible change to the site gets a version here. The version and the last updated date also show in the site's footer.
 
+## 2.12 (2026-12-11)
+- Inner Excellence now shows short illustrated guides, each with its full essay one click behind it. First guide: Do Your Part, Then Let Go.
+- The daily essays came off the site. Their files stay in the essays repo, and every old essay address redirects to the section page, or to the guide that replaced it.
+
 ## 2.11 (2026-12-11)
 - A post revised after it was first published now shows "Updated" and the revision date next to its original date. First used by five Inner Excellence essays rewritten for clarity.
 

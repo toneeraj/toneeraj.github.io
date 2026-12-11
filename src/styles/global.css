@@ -319,3 +319,28 @@ p { text-wrap: pretty; }
 .glance > div { padding: 1.25rem 1.4rem; border-right: 1px solid var(--line); margin-right: -1px; }
 .glance dt { font-weight: 600; font-size: var(--step-2); letter-spacing: -0.02em; line-height: 1.2; }
 .glance dd { margin: .3rem 0 0; color: var(--muted); font-size: .9375rem; }
+
+/* Illustrated guides (Inner Excellence): cards with a sketch and one question each.
+   Sketches are inline SVG drawn with these classes, so they follow light and dark mode. */
+:root { --warm: #B7791F; --warm-soft: #FBF1DF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --warm: #E0A84B; --warm-soft: #2E2414; } }
+:root[data-theme="dark"] { --warm: #E0A84B; --warm-soft: #2E2414; }
+.guide { display: grid; gap: 1rem; }
+.guide .g-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
+.guide .g-card h2 { margin: 0 0 .5rem; font-size: var(--step-1); font-weight: 600; }
+.guide .g-card p { margin: .5rem 0; font-size: 1.0625rem; line-height: 1.65; color: var(--ink); letter-spacing: 0; }
+.guide .g-card .g-note { color: var(--muted); font-size: 1rem; }
+.guide .g-close { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.guide .g-svg { display: block; width: 100%; max-width: 30rem; height: auto; margin: .75rem auto; }
+.guide .g-pen { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
+.guide .g-line { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.guide .g-head { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.guide .g-acc rect, .guide rect.g-acc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1; }
+.guide .g-mut rect, .guide rect.g-mut, .guide polygon.g-mut { fill: var(--surface-2); stroke: var(--muted); stroke-width: 1; }
+.guide .g-warm ellipse, .guide circle.g-warm, .guide polygon.g-warm { fill: var(--warm-soft); stroke: var(--warm); stroke-width: 1; }
+.guide .g-h { font: 600 14px var(--sans); fill: var(--ink); stroke: none; }
+.guide .g-s { font: 400 12px var(--sans); fill: var(--muted); stroke: none; }
+.guide .g-caption { text-align: center; font-size: var(--step--1); color: var(--muted); margin: .25rem 0 0; }
+.essay-link { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 2rem 0 0; max-width: 42rem; }
+.essay-link .btn { height: 2.6rem; }
+.essay-link .mono { font-size: var(--step--1); color: var(--muted); }

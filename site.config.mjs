@@ -20,7 +20,7 @@ export const site = {
     "Neeraj Singh: architecture and product leadership for marketplace platforms. Build notes, essays and practice.",
   github: "https://github.com/toneeraj",
   // Bump with each visible change to the site, and add a line to CHANGELOG.md.
-  version: "2.11",
+  version: "2.12",
 };
 
 export const sections = [
@@ -46,11 +46,12 @@ export const sections = [
     title: "Inner Excellence",
     kind: "posts",
     blurb:
-      "The human side of me. Short essays on staying grounded and paying attention, at work and in everyday life.",
-    source: { repo: "toneeraj/inner-excellence-articles", dir: "posts" },
-    date: "originally_sent",
-    // Filter chips on the section page; the order and glosses come from this file in the repo.
-    facet: { field: "pillar", label: "Pillars", orderFile: "pillars.md" },
+      "The human side of me. Short illustrated guides to staying grounded and paying attention, each with the full essay behind it. I publish a guide only after I've practiced it.",
+    // One guide per file, published on Neeraj's yes, never on a schedule. A guide's full essay sits in essays/.
+    // The daily essays that used to show here stay in toneeraj/inner-excellence-articles; their old
+    // addresses redirect (see content/inner-excellence/retired.md).
+    source: { dir: "content/inner-excellence" },
+    date: "date",
     homeCount: 3,
   },
   {

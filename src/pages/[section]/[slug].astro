@@ -36,6 +36,12 @@ const { s, p, newer, older } = Astro.props;
     </header>
     <div class="wrap article">
       <div class="prose" set:html={p.html} />
+      {p.essay && (
+        <div class="essay-link">
+          <a class="btn primary" href={p.essay.href}>Read the full essay <span aria-hidden="true">→</span></a>
+          <span class="mono">{p.essay.minutes} min read</span>
+        </div>
+      )}
       {p.footerHtml && <div class="endnote" set:html={p.footerHtml} />}
       {p.sources.length > 0 && (
         <div class="sources"><p class="eyebrow">Sources</p>{p.sources.map((x) => <p set:html={x} />)}</div>

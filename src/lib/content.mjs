@@ -78,7 +78,27 @@ function readPosts(s) {
       const { fields, body } = parseFrontMatter(fs.readFileSync(path.join(dir, f), "utf8"), f);
       if (!fields.title) throw new Error(`${f}: front matter is missing 'title'`);
       const [main, footer] = splitFooter(body);
-      const words = body.split(/\s+/).filter(Boolean).length;
+      // Count words a reader reads: drawings and HTML tags (as in an illustrated guide) do not count.
+      const words = body.replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+      // A guide can carry its full essay one click behind it: `essay: <name>` reads essays/<name>.md
+      // from the same folder and shows it at /<section>/<slug>/essay/.
+      let essay = null;
+      if (fields.essay) {
+        const ef = path.join(dir, "essays", `${fields.essay}.md`);
+        const e = parseFrontMatter(fs.readFileSync(ef, "utf8"), `essays/${fields.essay}.md`);
+        if (!e.fields.title) throw new Error(`essays/${fields.essay}.md: front matter is missing 'title'`);
+        const ewords = e.body.split(/\s+/).filter(Boolean).length;
+        essay = {
+          href: `/${s.id}/${slug}/essay/`,
+          title: e.fields.title,
+          titleHtml: inline(m, e.fields.title),
+          standfirst: e.fields.standfirst || "",
+          standfirstHtml: inline(m, e.fields.standfirst),
+          sources: (e.fields.sources || []).map((x) => inline(m, x)),
+          html: m.parse(e.body),
+          minutes: Math.max(1, Math.round(ewords / 230)),
+        };
+      }
       const links = (fields.links || []).map((l) => {
         const [label, url] = l.split("|").map((x) => x.trim());
         return { label, url };
@@ -100,6 +120,7 @@ function readPosts(s) {
         html: m.parse(main),
         footerHtml: footer ? m.parse(footer) : "",
         minutes: Math.max(1, Math.round(words / 230)),
+        essay,
       };
     })
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug.localeCompare(b.slug)));

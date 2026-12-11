@@ -1,0 +1,36 @@
+---
+// The full essay behind a guide, one click from it. Only guides with `essay:` in their front matter get one.
+import Base from "../../../layouts/Base.astro";
+import { loadSite, fmtDate } from "../../../lib/content.mjs";
+
+export function getStaticPaths() {
+  return loadSite().sections.flatMap((s) =>
+    (s.posts || []).filter((p) => p.essay).map((p) => ({ params: { section: s.id, slug: p.slug }, props: { s, p } }))
+  );
+}
+const { s, p } = Astro.props;
+const e = p.essay;
+---
+<Base title={`${e.title}: the full essay`} description={e.standfirst} current={s.id}>
+  <article>
+    <header class="page-head">
+      <div class="wrap">
+        <p class="eyebrow crumbs"><a href="/">Home</a><span aria-hidden="true">/</span><a href={s.href}>{s.title}</a><span aria-hidden="true">/</span><a href={p.href}>Guide</a></p>
+        <h1 set:html={e.titleHtml} />
+        {e.standfirst && <p class="standfirst" set:html={e.standfirstHtml} />}
+        <div class="meta">
+          <span>The full essay</span>
+          <time datetime={p.date}>{fmtDate(p.date)}</time>
+          <span>{e.minutes} min read</span>
+        </div>
+        <div class="link-row"><a class="btn" href={p.href}><span aria-hidden="true">←</span> Back to the guide</a></div>
+      </div>
+    </header>
+    <div class="wrap article">
+      <div class="prose" set:html={e.html} />
+      {e.sources.length > 0 && (
+        <div class="sources"><p class="eyebrow">Sources</p>{e.sources.map((x) => <p set:html={x} />)}</div>
+      )}
+    </div>
+  </article>
+</Base>
