@@ -85,7 +85,3 @@ You don't need to fix anything in the moment. Just notice which kind of thing tu
 - **Before you act:** when an instruction shows up in your head, ask whether your hands or mouth could do it in the next second. If not, name the smallest action that could.
 - **When you hand it over:** when the extra line comes up, said out loud or pointedly left unsaid, ask: is this the gift, or the receipt?
 - **After:** notice when you're waiting for the result to show up. The action was the whole job. The rest comes or it doesn't.
-
-## In three sentences
-
-Turn the wish into one small action you can start now. Hand the work over without the receipt. Then stop checking and move on.

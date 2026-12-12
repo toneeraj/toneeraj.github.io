@@ -40,6 +40,7 @@ essay: do-your-part-then-let-go
 </section>
 
 <p class="g-closing">An emerald isn't worse because nobody praised it.</p>
+<p class="g-closing g-echo">Do your part, then let go of the rest.</p>
 
 <p class="g-caption">Made with AI from Neeraj's instructions.</p>
 

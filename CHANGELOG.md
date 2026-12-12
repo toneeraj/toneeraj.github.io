@@ -3,7 +3,7 @@
 Each visible change to the site gets a version here. The version and the last updated date also show in the site's footer.
 
 ## 2.14 (2026-12-12)
-- The guide Do Your Part, Then Let Go now ends on one closing line instead of a "Teach it in three sentences" box, and shows it was updated.
+- The guide Do Your Part, Then Let Go now ends on its closing line, "An emerald isn't worse because nobody praised it.", followed by a short echo of the title, instead of a "Teach it in three sentences" box. The full essay behind it no longer ends with an "In three sentences" section. Both show they were updated.
 
 ## 2.13 (2026-12-11)
 - Inner Excellence, Working well and Sketch notes are now one section, Working well, newest first, with a filter for Guides, Sketches and Pieces. Guides keep the name Inner Excellence as their series.
