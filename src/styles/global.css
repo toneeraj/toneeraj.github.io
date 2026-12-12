@@ -340,6 +340,7 @@ p { text-wrap: pretty; }
 .guide .g-warm ellipse, .guide circle.g-warm, .guide polygon.g-warm { fill: var(--warm-soft); stroke: var(--warm); stroke-width: 1; }
 .guide .g-h { font: 600 14px var(--sans); fill: var(--ink); stroke: none; }
 .guide .g-s { font: 400 12px var(--sans); fill: var(--muted); stroke: none; }
+.guide .g-closing { text-align: center; font-size: var(--step-1); line-height: 1.4; color: var(--ink); margin: .75rem auto .25rem; max-width: 30rem; text-wrap: balance; }
 .guide .g-caption { text-align: center; font-size: var(--step--1); color: var(--muted); margin: .25rem 0 0; }
 .essay-link { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 2rem 0 0; max-width: 42rem; }
 .essay-link .btn { height: 2.6rem; }

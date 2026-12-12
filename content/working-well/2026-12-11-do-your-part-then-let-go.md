@@ -1,6 +1,7 @@
 ---
 title: Do Your Part, Then Let Go
 date: 2026-12-11
+updated: 2026-12-12
 kind: Guide
 series: Inner Excellence
 standfirst: Three steps for anything you do for someone. Turn the wish into one small action, hand it over without the receipt, then stop checking.
@@ -38,10 +39,7 @@ essay: do-your-part-then-let-go
 <p class="g-note">Doing the action and then standing by for the payoff pulls your attention back onto yourself. The action was the whole job. The rest comes or it doesn't.</p>
 </section>
 
-<section class="g-card g-close">
-<h2>Teach it in three sentences</h2>
-<p>Turn the wish into one small action you can start now. Hand the work over without the receipt. Then stop checking and move on.</p>
-</section>
+<p class="g-closing">An emerald isn't worse because nobody praised it.</p>
 
 <p class="g-caption">Made with AI from Neeraj's instructions.</p>
 

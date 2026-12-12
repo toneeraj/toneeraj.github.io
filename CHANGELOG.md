@@ -2,6 +2,9 @@
 
 Each visible change to the site gets a version here. The version and the last updated date also show in the site's footer.
 
+## 2.14 (2026-12-12)
+- The guide Do Your Part, Then Let Go now ends on one closing line instead of a "Teach it in three sentences" box, and shows it was updated.
+
 ## 2.13 (2026-12-11)
 - Inner Excellence, Working well and Sketch notes are now one section, Working well, newest first, with a filter for Guides, Sketches and Pieces. Guides keep the name Inner Excellence as their series.
 - Every old address redirects: the two old section pages open Working well filtered to guides or sketches, and each moved post opens at its new address.
